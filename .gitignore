@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Python packaging output (pip install -e ., python -m build)
+*.egg-info/
+.eggs/
+/build/
+/dist/
+
+# Coverage, tox and editor state
+.coverage
+htmlcov/
+.tox/
+.idea/
+.vscode/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts of image builds, tests and scans
+images/**/results/
+images/**/upstream-tests/*-tests/
+images/**/upstream-tests/_src/
+build_output/
+factory/runs/
+cve-repro/results/local/
+evals/runs/
+
+# Local agent settings
+.claude/settings.local.json
+
+# Organisation-specific strings for tests/test_no_private_strings.py (never committed)
+.private-patterns
+
+# Raw agent transcripts and diffs stay local (they can quote third-party sources)
+evals/results/**/executor.log
+evals/results/**/diff.patch

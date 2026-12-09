@@ -1,0 +1,55 @@
+{
+  "image": "coredns",
+  "branch": "1.14",
+  "version": "1.14.4",
+  "tag": "localhost/safecontainers/coredns:1.14.4-hardened",
+  "vanilla_tag": "localhost/safecontainers/coredns:1.14.4-vanilla",
+  "upstream_ref": "coredns/coredns:1.14.4",
+  "scanned_at": "2026-12-08T22:48:12Z",
+  "notes": [],
+  "hardened": {
+    "all": 23,
+    "high_critical": 13,
+    "critical": 0,
+    "high": 13,
+    "os_high_critical": 0,
+    "lang_high_critical": 13,
+    "unique_high_critical_ids": 13,
+    "fixable_high_critical": 13,
+    "os_packages": 5,
+    "go_binaries_analysed": 1,
+    "size_mb": 77.5,
+    "user": "10001:10001",
+    "runs_as_root": false,
+    "shells": [],
+    "package_managers": [],
+    "file_count": 1392
+  },
+  "vanilla": {
+    "all": 26,
+    "high_critical": 13,
+    "critical": 0,
+    "high": 13,
+    "os_high_critical": 0,
+    "lang_high_critical": 13,
+    "unique_high_critical_ids": 13,
+    "fixable_high_critical": 13,
+    "os_packages": 4,
+    "go_binaries_analysed": 1,
+    "size_mb": 77.4,
+    "user": "nonroot:nonroot",
+    "runs_as_root": false,
+    "shells": [],
+    "package_managers": [],
+    "file_count": 1442
+  },
+  "hardened_os": {
+    "Family": "debian",
+    "Name": "13.5"
+  },
+  "vanilla_os": {
+    "Family": "debian",
+    "Name": "12.14"
+  },
+  "status": "ok"
+}

@@ -1,0 +1,6 @@
+# Known reg-test failures, one per line: <haproxy branch> <reg-test path>.
+# entrypoint.sh fails the run on any failed test that is not listed here for the
+# branch under test. Results and dates: ../TESTING.md.
+3.0 reg-tests/ssl/ocsp_compat_check.vtc
+3.0 reg-tests/lua/close_wait_lf.vtc
+3.0 reg-tests/sample_fetches/cond_set_var.vtc

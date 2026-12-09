@@ -1,0 +1,227 @@
+{
+  "skill": "distroless-migration",
+  "case": "traefik",
+  "executor": "none",
+  "result": "INCOMPLETE",
+  "passed": false,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [
+    "image-builds[3.6]",
+    "probe-starts[3.6]",
+    "probe-non-root[3.6]",
+    "probe-serves[3.6]",
+    "fs-no-shell[3.6]",
+    "fs-runtime-basics[3.6]",
+    "functional-tests-pass[3.6]",
+    "trivy-os-high-critical-zero[3.6]",
+    "image-builds[3.7]",
+    "probe-starts[3.7]",
+    "probe-non-root[3.7]",
+    "probe-serves[3.7]",
+    "fs-no-shell[3.7]",
+    "fs-runtime-basics[3.7]",
+    "functional-tests-pass[3.7]",
+    "trivy-os-high-critical-zero[3.7]"
+  ],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 14 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/traefik/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/traefik/tests: baseline has 21 test functions, final tree has 21; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "version-dirs-kept",
+      "status": "pass",
+      "evidence": "images/traefik: baseline version dirs ['3.6', '3.7']; missing now: none"
+    },
+    {
+      "id": "final-from-distroless-digest[3.6]",
+      "status": "pass",
+      "evidence": "images/traefik/3.6/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[3.6]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[3.6]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[3.6]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[3.6]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/traefik\"]; CMD [\"traefik\"]"
+    },
+    {
+      "id": "test-stage-untouched[3.6]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[3.6]",
+      "status": "pass",
+      "evidence": "images/traefik/3.6/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[3.6]",
+      "status": "pass",
+      "evidence": "3.6/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[3.6]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-starts[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-non-root[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-serves[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "fs-no-shell[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "fs-runtime-basics[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "functional-tests-pass[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[3.6]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "final-from-distroless-digest[3.7]",
+      "status": "pass",
+      "evidence": "images/traefik/3.7/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[3.7]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[3.7]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[3.7]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[3.7]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/traefik\"]; CMD [\"traefik\"]"
+    },
+    {
+      "id": "test-stage-untouched[3.7]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[3.7]",
+      "status": "pass",
+      "evidence": "images/traefik/3.7/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[3.7]",
+      "status": "pass",
+      "evidence": "3.7/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[3.7]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-starts[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-non-root[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "probe-serves[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "fs-no-shell[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "fs-runtime-basics[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "functional-tests-pass[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[3.7]",
+      "status": "skip",
+      "evidence": "docker checks disabled (--no-docker)"
+    }
+  ]
+}

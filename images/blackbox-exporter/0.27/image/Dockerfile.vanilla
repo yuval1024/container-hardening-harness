@@ -1,0 +1,24 @@
+# SafeContainers - blackbox_exporter Vanilla Baseline
+#
+# Thin wrapper around the official image (prom/blackbox-exporter on Docker Hub
+# — promu-built release binary on quay.io/prometheus/busybox; upstream does
+# not compile in the image build; runs as root).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# Besides the labels, this wrapper adds a HEALTHCHECK; the official image defines
+# none. Its base is BusyBox/uclibc (no bash), so the check uses the busybox wget
+# applet. The hardened image is distroless and has no HEALTHCHECK (no shell or
+# HTTP client to run one); see ../../TESTING.md "HEALTHCHECK".
+
+ARG VERSION=0.27.0
+FROM prom/blackbox-exporter:v${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="blackbox-exporter"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="blackbox_exporter ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["wget", "-q", "-O-", "http://127.0.0.1:9115/-/healthy"]

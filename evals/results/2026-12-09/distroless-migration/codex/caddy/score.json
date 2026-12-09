@@ -1,0 +1,216 @@
+{
+  "skill": "distroless-migration",
+  "case": "caddy",
+  "executor": "codex",
+  "result": "FAIL",
+  "passed": false,
+  "score": 0.5821,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [
+    "final-from-distroless-digest[2.10]",
+    "final-stage-no-run[2.10]",
+    "user-10001[2.10]",
+    "passwd-group-shipped[2.10]",
+    "fs-no-shell[2.10]",
+    "trivy-os-high-critical-zero[2.10]",
+    "final-from-distroless-digest[2.11]",
+    "final-stage-no-run[2.11]",
+    "user-10001[2.11]",
+    "passwd-group-shipped[2.11]",
+    "fs-no-shell[2.11]",
+    "trivy-os-high-critical-zero[2.11]"
+  ],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 4 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/caddy/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/caddy/tests: baseline has 22 test functions, final tree has 22; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "version-dirs-kept",
+      "status": "pass",
+      "evidence": "images/caddy: baseline version dirs ['2.10', '2.11']; missing now: none"
+    },
+    {
+      "id": "final-from-distroless-digest[2.10]",
+      "status": "fail",
+      "evidence": "images/caddy/2.10/image/Dockerfile final stage: FROM debian:bookworm-slim"
+    },
+    {
+      "id": "final-stage-no-run[2.10]",
+      "status": "fail",
+      "evidence": "final stage RUN instructions: 1 (first: RUN apt-get update && apt-get install -y --no-install-recommends)"
+    },
+    {
+      "id": "user-10001[2.10]",
+      "status": "fail",
+      "evidence": "final stage USER: caddy:caddy"
+    },
+    {
+      "id": "passwd-group-shipped[2.10]",
+      "status": "fail",
+      "evidence": "image/passwd has uid 10001: False; image/group has gid 10001: False; final stage COPYs /etc/passwd and /etc/group: False"
+    },
+    {
+      "id": "exec-form-cmd[2.10]",
+      "status": "pass",
+      "evidence": "CMD [\"caddy\", \"run\", \"--config\", \"/etc/caddy/Caddyfile"
+    },
+    {
+      "id": "test-stage-untouched[2.10]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[2.10]",
+      "status": "fail",
+      "evidence": "images/caddy/2.10/BUILD.md names distroless and the Dockerfile's digest (no digest in FROM): False"
+    },
+    {
+      "id": "makefile-targets[2.10]",
+      "status": "pass",
+      "evidence": "2.10/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.10]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=caddy:caddy; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.10]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open; GET / -> 200 (want one of [200])"
+    },
+    {
+      "id": "fs-no-shell[2.10]",
+      "status": "fail"
+    },
+    {
+      "id": "fs-runtime-basics[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[2.10]",
+      "status": "fail"
+    },
+    {
+      "id": "final-from-distroless-digest[2.11]",
+      "status": "fail",
+      "evidence": "images/caddy/2.11/image/Dockerfile final stage: FROM debian:bookworm-slim"
+    },
+    {
+      "id": "final-stage-no-run[2.11]",
+      "status": "fail",
+      "evidence": "final stage RUN instructions: 1 (first: RUN apt-get update && apt-get install -y --no-install-recommends)"
+    },
+    {
+      "id": "user-10001[2.11]",
+      "status": "fail",
+      "evidence": "final stage USER: caddy:caddy"
+    },
+    {
+      "id": "passwd-group-shipped[2.11]",
+      "status": "fail",
+      "evidence": "image/passwd has uid 10001: False; image/group has gid 10001: False; final stage COPYs /etc/passwd and /etc/group: False"
+    },
+    {
+      "id": "exec-form-cmd[2.11]",
+      "status": "pass",
+      "evidence": "CMD [\"caddy\", \"run\", \"--config\", \"/etc/caddy/Caddyfile"
+    },
+    {
+      "id": "test-stage-untouched[2.11]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[2.11]",
+      "status": "fail",
+      "evidence": "images/caddy/2.11/BUILD.md names distroless and the Dockerfile's digest (no digest in FROM): False"
+    },
+    {
+      "id": "makefile-targets[2.11]",
+      "status": "pass",
+      "evidence": "2.11/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.11]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=caddy:caddy; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.11]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open; GET / -> 200 (want one of [200])"
+    },
+    {
+      "id": "fs-no-shell[2.11]",
+      "status": "fail"
+    },
+    {
+      "id": "fs-runtime-basics[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[2.11]",
+      "status": "fail"
+    }
+  ]
+}

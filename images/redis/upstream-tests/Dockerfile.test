@@ -1,0 +1,59 @@
+# Redis Upstream Test Runner
+#
+# Runs the official Redis TCL test suite against the redis binaries copied from a
+# SafeContainers Redis image. entrypoint.sh selects the mode:
+# 1. Embedded (default): the suite starts our redis-server itself; full suite.
+# 2. Quick (--quick): a subset of fast unit tests, also embedded.
+# 3. External (--host <host> --port <port>): connects to a Redis that is
+#    already running and validates command conformance.
+#
+# Usage: run.sh builds this image with the pinned version and commit and runs it:
+#   ./run.sh localhost/safecontainers/redis:7.4.8-hardened [--quick]
+# For external mode, join the server's network namespace instead of binding a
+# host port:
+#   docker run --rm --network container:<redis-container> <runner-image> \
+#       --host 127.0.0.1 --port 6379
+
+ARG REDIS_IMAGE=localhost/safecontainers/redis:7.4.8-hardened
+FROM ${REDIS_IMAGE} AS redis-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tcl \
+    tcl-tls \
+    git \
+    ca-certificates \
+    procps \
+    net-tools \
+    libssl3 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=redis-source /usr/local/bin/ /usr/local/bin/
+
+# Clone Redis source (tests expect the full repo layout)
+ARG REDIS_VERSION=7.4.8
+WORKDIR /redis
+# Commit of the tag (lightweight tag: tag hash == commit hash); run.sh passes it.
+ARG REDIS_COMMIT=3c2f227822c358df4b7d4840d0a9b6a5ac1d20c4
+RUN (git clone --depth 1 --branch ${REDIS_VERSION} https://github.com/redis/redis.git . || \
+    (git clone https://github.com/redis/redis.git . && git checkout ${REDIS_VERSION})) \
+    && test "$(git rev-parse HEAD)" = "${REDIS_COMMIT}"
+
+# Link our binaries where the suite expects them. `ln -sf` succeeds even when
+# the target is missing, so each required binary is checked first; the build
+# fails if the image under test lacks one. redis-sentinel is optional.
+RUN for b in redis-server redis-cli redis-benchmark redis-check-aof redis-check-rdb; do \
+        test -x "/usr/local/bin/$b" || { echo "missing /usr/local/bin/$b" >&2; exit 1; }; \
+        ln -sf "/usr/local/bin/$b" "src/$b" || exit 1; \
+    done \
+    && if [ -e /usr/local/bin/redis-sentinel ]; then \
+        ln -sf /usr/local/bin/redis-sentinel src/redis-sentinel; \
+    fi
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

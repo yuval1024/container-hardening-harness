@@ -1,0 +1,22 @@
+# SafeContainers - Caddy Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (alpine base + prebuilt
+# goreleaser release binary — upstream does not compile in the image build).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# Note: upstream maintains image builds only for the newest minor; older tags
+# such as 2.10.2 stay published on Docker Hub but are frozen as-built.
+
+ARG VERSION=2.11.4
+FROM caddy:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="caddy"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="caddy ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# busybox wget — the official image is alpine (no bash for a /dev/tcp probe)
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -T 3 -O /dev/null http://127.0.0.1:80/ || exit 1

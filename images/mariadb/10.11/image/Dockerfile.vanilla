@@ -1,0 +1,20 @@
+# SafeContainers - MariaDB Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (Ubuntu-based, apt packages).
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=10.11.18
+FROM mariadb:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="mariadb"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="MariaDB ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Same probe as the hardened image: unauthenticated mariadb-admin ping exits 0
+# when the server answers (even with access denied). The official base is Ubuntu
+# and ships mariadb-admin, so the same exec-form probe works.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["mariadb-admin", "ping", "-h", "127.0.0.1", "--silent"]

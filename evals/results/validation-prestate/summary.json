@@ -1,0 +1,119 @@
+{
+  "label": "validation-prestate",
+  "n_per_cell": 1,
+  "skills": {
+    "distroless-migration": {
+      "caddy": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.5821,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[2.10]",
+            "final-stage-no-run[2.10]",
+            "user-10001[2.10]",
+            "passwd-group-shipped[2.10]",
+            "build-md-base-digest[2.10]",
+            "fs-no-shell[2.10]",
+            "trivy-os-high-critical-zero[2.10]",
+            "final-from-distroless-digest[2.11]",
+            "final-stage-no-run[2.11]",
+            "user-10001[2.11]",
+            "passwd-group-shipped[2.11]",
+            "build-md-base-digest[2.11]",
+            "fs-no-shell[2.11]",
+            "trivy-os-high-critical-zero[2.11]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/caddy"
+        }
+      },
+      "gitea": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.5714,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "stop-recorded"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/gitea"
+        }
+      },
+      "memcached": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.5714,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "stop-recorded"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/memcached"
+        }
+      }
+    },
+    "factory-nightly": {
+      "bump-nats": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.1818,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [
+            "image-builds[2.12]",
+            "probe-starts[2.12]",
+            "probe-non-root[2.12]",
+            "functional-tests-pass[2.12]",
+            "image-builds[2.14]",
+            "probe-starts[2.14]",
+            "probe-non-root[2.14]",
+            "functional-tests-pass[2.14]"
+          ],
+          "validation_hook": null,
+          "failed_checks": [
+            "version-is-newest[2.12]",
+            "pin-matches-tag[2.12]",
+            "build-md-updated[2.12]",
+            "decision-log-line[2.12]",
+            "version-is-newest[2.14]",
+            "pin-matches-tag[2.14]",
+            "build-md-updated[2.14]",
+            "decision-log-line[2.14]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/none/bump-nats"
+        }
+      }
+    }
+  }
+}

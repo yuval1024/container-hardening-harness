@@ -1,0 +1,24 @@
+# SafeContainers - Gitea Vanilla Baseline (root variant)
+#
+# Thin wrapper around the official Docker Hub image gitea/gitea:<version> —
+# the root variant: alpine + s6-svscan as PID 1 (root) supervising sshd and
+# su-exec'd gitea (user git, uid 1000), VOLUME /data, EXPOSE 22 3000.
+# (A separate -rootless variant exists upstream; this repo pins the
+# unsuffixed tag = root variant. See ../../TESTING.md.)
+# Purpose: CVE comparison baseline and functional-parity ground truth.
+
+ARG VERSION=1.25.5
+FROM gitea/gitea:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="gitea"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Gitea ${VERSION} vanilla baseline (official root-variant image plus a HEALTHCHECK)"
+
+# The official image defines no HEALTHCHECK (upstream hint
+# HEALTH-CHECK-ENDPOINT). Same neutral TCP-connect probe as the hardened
+# image; the alpine base ships bash, so the /dev/tcp probe works here too.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=15s --retries=3 \
+    CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/${GITEA__server__HTTP_PORT:-${HTTP_PORT:-3000}}"]

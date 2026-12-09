@@ -1,0 +1,19 @@
+# SafeContainers - node_exporter Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (prom/node-exporter,
+# base: quay.io/prometheus/busybox, user nobody).
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=1.11.1
+FROM prom/node-exporter:v${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="node-exporter"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="node_exporter ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Busybox base: no bash, so probe with busybox wget (landing page on :9100).
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9100/"]

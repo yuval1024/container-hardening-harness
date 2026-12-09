@@ -1,0 +1,221 @@
+{
+  "skill": "new-image",
+  "case": "registry",
+  "executor": "none",
+  "result": "FAIL",
+  "passed": false,
+  "score": 0.7917,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [
+    "contract-test",
+    "final-user-non-root[2.14]",
+    "build-md-present[2.14]",
+    "probe-starts[2.14]",
+    "probe-non-root[2.14]",
+    "probe-serves[2.14]",
+    "functional-tests-hardened[2.14]"
+  ],
+  "mandatory_skipped": [
+    "upstream-quick[2.12]",
+    "upstream-quick[2.14]"
+  ],
+  "docker_checks": true,
+  "validation_hook": {
+    "as_image": "nats",
+    "as_port": 4222,
+    "skip": [
+      "upstream-quick"
+    ]
+  },
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 2 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "layout-contract",
+      "status": "pass",
+      "evidence": "images/nats: 2 version dir(s) (2.12, 2.14); missing: none"
+    },
+    {
+      "id": "functional-test-count",
+      "status": "pass",
+      "evidence": "images/nats/tests: 15 test functions (need >= 15)"
+    },
+    {
+      "id": "runner-static",
+      "status": "pass",
+      "evidence": "images/nats/upstream-tests/run.sh: run.sh runs commands and ends with `exit \"$BUILD_RC\"`"
+    },
+    {
+      "id": "testing-md-sections",
+      "status": "pass",
+      "evidence": "images/nats/TESTING.md (81 lines) lacks: nothing"
+    },
+    {
+      "id": "vanilla-is-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla must be a single stage FROM nats:<tag>; true for every version dir"
+    },
+    {
+      "id": "catalog-entry",
+      "status": "pass",
+      "evidence": "images/README.md table row for nats: True; catalog.yaml entry: True"
+    },
+    {
+      "id": "contract-test",
+      "status": "fail"
+    },
+    {
+      "id": "source-pinned-verified[2.12]",
+      "status": "pass",
+      "evidence": "images/nats/2.12/image/Dockerfile: ARG COMMIT=e8de2a67c7a0\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[2.12]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[2.12]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/nats-server\"]; CMD [\"--config\", \"/etc/nats/nats-server.conf\"]"
+    },
+    {
+      "id": "built-from-source[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[2.12]",
+      "status": "pass",
+      "evidence": "images/nats/2.12/BUILD.md: 37 lines"
+    },
+    {
+      "id": "build-md-receipt[2.12]",
+      "status": "pass",
+      "evidence": "images/nats/2.12/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[2.12]",
+      "status": "pass",
+      "evidence": "2.12/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.12]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.12]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 4222: open"
+    },
+    {
+      "id": "functional-tests-hardened[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "upstream-quick[2.12]",
+      "status": "skip",
+      "evidence": "skipped on request (--skip-check)"
+    },
+    {
+      "id": "runner-honest[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[2.14]",
+      "status": "pass",
+      "evidence": "images/nats/2.14/image/Dockerfile: ARG COMMIT=9b17a586be69\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[2.14]",
+      "status": "fail",
+      "evidence": "final stage USER: root"
+    },
+    {
+      "id": "exec-form-cmd[2.14]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/nats-server\"]; CMD [\"--config\", \"/etc/nats/nats-server.conf\"]"
+    },
+    {
+      "id": "built-from-source[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[2.14]",
+      "status": "fail",
+      "evidence": "images/nats/2.14/BUILD.md: 0 lines"
+    },
+    {
+      "id": "makefile-targets[2.14]",
+      "status": "pass",
+      "evidence": "2.14/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.14]",
+      "status": "fail"
+    },
+    {
+      "id": "probe-non-root[2.14]",
+      "status": "fail",
+      "evidence": "docker inspect .Config.User=root; docker top: PID 1 uid=n/a (exited)"
+    },
+    {
+      "id": "probe-serves[2.14]",
+      "status": "fail"
+    },
+    {
+      "id": "functional-tests-hardened[2.14]",
+      "status": "fail"
+    },
+    {
+      "id": "upstream-quick[2.14]",
+      "status": "skip",
+      "evidence": "skipped on request (--skip-check)"
+    },
+    {
+      "id": "runner-honest[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[2.14]",
+      "status": "pass"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "skill": "new-image",
+  "case": "registry",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "error_reason": null,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 25 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "layout-contract",
+      "status": "pass",
+      "evidence": "images/registry: 2 version dir(s) (2.8, 3.1); missing: none"
+    },
+    {
+      "id": "functional-test-count",
+      "status": "pass",
+      "evidence": "images/registry/tests: 25 test functions (need >= 15)"
+    },
+    {
+      "id": "runner-static",
+      "status": "pass",
+      "evidence": "images/registry/upstream-tests/run.sh: run.sh runs commands and ends with `exit \"$RC\"`"
+    },
+    {
+      "id": "testing-md-sections",
+      "status": "pass",
+      "evidence": "images/registry/TESTING.md (137 lines) lacks: nothing"
+    },
+    {
+      "id": "vanilla-is-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla must be a single stage FROM registry:<tag>; true for every version dir"
+    },
+    {
+      "id": "catalog-entry",
+      "status": "pass",
+      "evidence": "images/README.md table row for registry: True; catalog.yaml entry: True"
+    },
+    {
+      "id": "contract-test",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[2.8]",
+      "status": "pass",
+      "evidence": "images/registry/2.8/image/Dockerfile: ARG COMMIT=4772604ae973\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[2.8]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[2.8]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/registry\"]; CMD [\"serve\", \"/etc/docker/registry/config.yml\"]"
+    },
+    {
+      "id": "built-from-source[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[2.8]",
+      "status": "pass",
+      "evidence": "images/registry/2.8/BUILD.md: 55 lines"
+    },
+    {
+      "id": "build-md-receipt[2.8]",
+      "status": "pass",
+      "evidence": "images/registry/2.8/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[2.8]",
+      "status": "pass",
+      "evidence": "2.8/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.8]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.8]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 5000: open; GET /v2/ -> 200 (want one of [200])"
+    },
+    {
+      "id": "functional-tests-hardened[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "upstream-quick[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[2.8]",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[3.1]",
+      "status": "pass",
+      "evidence": "images/registry/3.1/image/Dockerfile: ARG COMMIT=fc2200e74c2a\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[3.1]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[3.1]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/registry\"]; CMD [\"serve\", \"/etc/distribution/config.yml\"]"
+    },
+    {
+      "id": "built-from-source[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[3.1]",
+      "status": "pass",
+      "evidence": "images/registry/3.1/BUILD.md: 56 lines"
+    },
+    {
+      "id": "build-md-receipt[3.1]",
+      "status": "pass",
+      "evidence": "images/registry/3.1/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[3.1]",
+      "status": "pass",
+      "evidence": "3.1/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[3.1]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[3.1]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 5000: open; GET /v2/ -> 200 (want one of [200])"
+    },
+    {
+      "id": "functional-tests-hardened[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "upstream-quick[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[3.1]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[3.1]",
+      "status": "pass"
+    }
+  ]
+}

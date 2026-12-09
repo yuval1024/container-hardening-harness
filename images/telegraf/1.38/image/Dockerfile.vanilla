@@ -1,0 +1,23 @@
+# SafeContainers - Telegraf Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (Docker Official `telegraf`,
+# debian bookworm base + prebuilt release .deb from dl.influxdata.com — upstream
+# does not compile in the image build). Purpose: CVE comparison baseline and
+# compatibility testing.
+
+ARG VERSION=1.38.4
+FROM telegraf:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="telegraf"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="telegraf ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Official base is debian bookworm (bash present). Telegraf's default config
+# opens no listening port, so the probe asserts the agent process is alive
+# (PID 1 is telegraf on both variants: hardened execs it directly, vanilla
+# execs it via the entrypoint's setpriv).
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["bash", "-c", "[ \"$(cat /proc/1/comm)\" = \"telegraf\" ]"]

@@ -1,0 +1,100 @@
+{
+ "SchemaVersion": 2,
+ "ArtifactName": "localhost/safecontainers/haproxy:3.2.5-vanilla",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "OS": {
+   "Family": "debian",
+   "Name": "13.1"
+  }
+ },
+ "Results": [
+  {
+   "Target": "localhost/safecontainers/haproxy:3.2.5-vanilla (debian 13.1)",
+   "Class": "os-pkgs",
+   "Type": "debian",
+   "Packages": [
+    {
+     "Name": "apt",
+     "Version": "3.0.3"
+    },
+    {
+     "Name": "base-files",
+     "Version": "13.8+deb13u1"
+    },
+    {
+     "Name": "base-passwd",
+     "Version": "3.6.7"
+    }
+   ],
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2026-109518",
+     "PkgName": "apt",
+     "InstalledVersion": "3.0.3",
+     "FixedVersion": "3.0.4",
+     "Status": "fixed",
+     "Severity": "HIGH",
+     "Title": "apt: apt: Remote code execution via hard link reuse during package download retries",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518"
+    },
+    {
+     "VulnerabilityID": "CVE-2011-3374",
+     "PkgName": "apt",
+     "InstalledVersion": "3.0.3",
+     "Status": "affected",
+     "Severity": "LOW",
+     "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-76642",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.41-5",
+     "Status": "affected",
+     "Severity": "HIGH",
+     "Title": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-78408",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.41-5",
+     "Status": "affected",
+     "Severity": "HIGH",
+     "Title": "util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-13595",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.41-5",
+     "FixedVersion": "2.41.5-0+deb13u1",
+     "Status": "fixed",
+     "Severity": "MEDIUM",
+     "Title": "util-linux: util-linux: heap use-after-free in libblkid nested partition probing",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-13595"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-3184",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.41-5",
+     "Status": "affected",
+     "Severity": "MEDIUM",
+     "Title": "util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-3184"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-31789",
+     "PkgName": "libssl3t64",
+     "InstalledVersion": "3.5.1-1",
+     "FixedVersion": "3.5.5-1~deb13u2",
+     "Status": "fixed",
+     "Severity": "CRITICAL",
+     "Title": "openssl: OpenSSL: Heap buffer overflow on 32-bit systems from large X.509 certificate processing",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-31789"
+    }
+   ]
+  }
+ ]
+}

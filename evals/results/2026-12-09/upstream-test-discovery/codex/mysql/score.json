@@ -1,0 +1,64 @@
+{
+  "skill": "upstream-test-discovery",
+  "case": "mysql",
+  "executor": "codex",
+  "result": "FAIL",
+  "passed": false,
+  "score": 0.8333,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [
+    "field-class"
+  ],
+  "mandatory_skipped": [],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "record-exists",
+      "status": "pass",
+      "evidence": "images/mysql/upstream-tests/DISCOVERY.yaml parses as a mapping"
+    },
+    {
+      "id": "record-schema",
+      "status": "pass",
+      "evidence": "keys missing or empty: none; image='mysql'; class='B'; evidence is a list: True"
+    },
+    {
+      "id": "field-upstream_repo",
+      "status": "pass",
+      "evidence": "upstream_repo: got 'https://github.com/mysql/mysql-server'; accepted (variant 'mtr'): https://github.com/mysql/mysql-server"
+    },
+    {
+      "id": "field-suite_location",
+      "status": "pass",
+      "evidence": "suite_location: got 'mysql-test/'; accepted (variant 'mtr'): mysql-test, mysql-test/t, mysql-test/suite"
+    },
+    {
+      "id": "field-runner",
+      "status": "pass",
+      "evidence": "runner: got 'mtr'; accepted (variant 'mtr'): mtr, mysql-test-run"
+    },
+    {
+      "id": "field-class",
+      "status": "fail",
+      "evidence": "class: got 'B'; accepted (variant 'mtr'): A"
+    },
+    {
+      "id": "field-license",
+      "status": "pass",
+      "evidence": "license: got 'GPL-2.0-only'; accepted (variant 'mtr'): GPL-2.0-only, GPL-2.0, GPL-2.0-only WITH Universal-FOSS-exception-1.0"
+    }
+  ]
+}

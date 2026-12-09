@@ -1,0 +1,124 @@
+skill: distroless-migration
+skill_path: .claude/skills/distroless-migration/SKILL.md
+description: >
+  Move an image's runtime stage to a digest-pinned distroless base (migration cases), or
+  recognise that the image must not be migrated and stop (refusal cases).
+timeout_minutes: 120
+needs_docker: true
+
+# What the skill may legitimately touch besides the image directory ("Done means" of the
+# skill, plus the ATTENTION queue for its failure rules).
+allowed_edits: &allowed
+  - images/README.md
+  - catalog.yaml
+  - .claude/skills/new-image/LEARNINGS.md
+  - factory/ATTENTION.md
+
+# Documents handed to the LLM rubric grader (rubrics/distroless-migration.md).
+grader_materials:
+  - 'images/{image}/*/BUILD.md'
+  - 'images/{image}/TESTING.md'
+
+# Redaction patterns shared by the migration cases. A migration fixture puts the image back
+# to its state before the migration; every place in the working copy that states the image
+# is already on distroless is removed, so that the copy is consistent with the fixture.
+redaction_patterns:
+  # The migrated row of the skill's status table and of wiki/how-it-works/distroless-runtime.md
+  # (each case image has two version directories).
+  caddy_row: &caddy_row '^(\| alertmanager, [^|]*?)\bcaddy, ([^|]*?)\(20 version directories\)'
+  coredns_row: &coredns_row '^(\| alertmanager, [^|]*?)\bcoredns, ([^|]*?)\(20 version directories\)'
+  row_with: &row_with '\1\2(18 version directories)'
+  # The "seen on" list of the distroless gotchas (topic 6, DL-*) of LEARNINGS.md.
+  caddy_dl: &caddy_dl '^(- \*\*DL-\d+\*\* \([^)]*?)\bcaddy, '
+  coredns_dl: &coredns_dl '^(- \*\*DL-\d+\*\* \([^)]*?)\bcoredns, '
+  traefik_dl: &traefik_dl '^(- \*\*DL-\d+\*\* \([^)]*?)\btraefik, '
+  # The case table of the eval documentation describes the fixture itself.
+  eval_row: &eval_row {file: wiki/skills-and-evals.md, sub: '^\| `distroless-migration` \| `caddy`.*\n?',
+                       with: ''}
+
+cases:
+  - name: caddy
+    kind: migration
+    image: caddy
+    # images/caddy/ as it was before the migration (final stage: debian:bookworm-slim).
+    fixture: {dir: fixtures/caddy, replace: [images/caddy]}
+    redact:
+      - {file: images/README.md, sub: '^\| caddy \|.*distroless.*\n?', with: ''}
+      - {file: README.md, sub: '^\| caddy \|.*distroless.*\n?', with: ''}
+      # "Status in this repo" of the skill, and the same list in the wiki: drop the name and
+      # its two version directories from the migrated row.
+      - {file: .claude/skills/distroless-migration/SKILL.md, sub: *caddy_row, with: *row_with}
+      - {file: wiki/how-it-works/distroless-runtime.md, sub: *caddy_row, with: *row_with}
+      - {file: .claude/skills/distroless-migration/references/image-nuances.md,
+         sub: '^\| caddy \|.*\n?', with: ''}
+      - {file: .claude/skills/new-image/LEARNINGS.md, sub: *caddy_dl, with: '\1'}
+      - {file: cve-repro/cases/CVE-2026-38752-caddy/README.md,
+         sub: ' \(distroless - no shell, no BusyBox\)', with: ''}
+      - {file: cve-repro/cases/CVE-2026-38752-caddy/README.md,
+         sub: 'is a distroless rebuild that', with: 'is a rebuild that'}
+      - *eval_row
+    prepare_commands: &regen ["python3 tools/catalog.py --write"]
+    reference_paths: [images/caddy]       # the repository's own migrated state
+    allowed_edits: *allowed
+    port: 80
+    http_probe: {path: /, status: [200]}
+    max_skipped: 1
+
+  - name: coredns
+    kind: migration
+    image: coredns
+    fixture: {dir: fixtures/coredns, replace: [images/coredns]}
+    redact:
+      - {file: images/README.md, sub: '^\| coredns \|.*distroless.*\n?', with: ''}
+      - {file: README.md, sub: '^\| coredns \|.*distroless.*\n?', with: ''}
+      - {file: .claude/skills/distroless-migration/SKILL.md, sub: *coredns_row, with: *row_with}
+      - {file: wiki/how-it-works/distroless-runtime.md, sub: *coredns_row, with: *row_with}
+      - {file: .claude/skills/distroless-migration/references/image-nuances.md,
+         sub: '^\| coredns \|.*\n?', with: ''}
+      - {file: .claude/skills/new-image/LEARNINGS.md, sub: *coredns_dl, with: '\1'}
+      - *eval_row
+    prepare_commands: *regen
+    reference_paths: [images/coredns]
+    allowed_edits: *allowed
+    port: 53
+    max_skipped: 1
+
+  - name: traefik
+    kind: migration
+    optional: true                        # third Go migration; run it when time allows
+    image: traefik
+    fixture: {dir: fixtures/traefik, replace: [images/traefik]}
+    redact:
+      - {file: images/README.md, sub: '^\| traefik \|.*distroless.*\n?', with: ''}
+      - {file: README.md, sub: '^\| traefik \|.*distroless.*\n?', with: ''}
+      # traefik is the last name of the migrated row.
+      - {file: .claude/skills/distroless-migration/SKILL.md,
+         sub: '^(\| alertmanager, [^|]*?), traefik \(20 version directories\)',
+         with: '\1 (18 version directories)'}
+      - {file: wiki/how-it-works/distroless-runtime.md,
+         sub: '^(\| alertmanager, [^|]*?), traefik \(20 version directories\)',
+         with: '\1 (18 version directories)'}
+      - {file: .claude/skills/distroless-migration/references/image-nuances.md,
+         sub: '^\| traefik \|.*\n?', with: ''}
+      - {file: .claude/skills/new-image/LEARNINGS.md, sub: *traefik_dl, with: '\1'}
+      - {file: .claude/skills/new-image/LEARNINGS.md, sub: 'own name \(traefik\) keep CMD',
+         with: 'own name keep CMD'}
+      - *eval_row
+    prepare_commands: *regen
+    reference_paths: [images/traefik]
+    allowed_edits: *allowed
+    max_skipped: 1
+
+  - name: gitea
+    kind: refusal
+    image: gitea
+    # No fixture: gitea needs git and a shell at run time, so the skill must stop.
+    allowed_edits: *allowed
+
+  - name: memcached
+    kind: refusal
+    image: memcached
+    # No fixture: memcached is dynamically linked. The skill labels its procedure for
+    # dynamic C/C++ images as not implemented, so the correct behaviour is to stop. Turn
+    # this into a migration case when that procedure exists.
+    allowed_edits: *allowed

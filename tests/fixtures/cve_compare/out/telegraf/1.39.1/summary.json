@@ -1,0 +1,80 @@
+{
+  "image": "telegraf",
+  "branch": "1.39",
+  "version": "1.39.1",
+  "tag": "localhost/safecontainers/telegraf:1.39.1-hardened",
+  "vanilla_tag": "localhost/safecontainers/telegraf:1.39.1-vanilla",
+  "upstream_ref": "telegraf:1.39.1",
+  "scanned_at": "2026-12-08T23:00:45Z",
+  "notes": [
+    "vanilla: Go binary not analysed in the image scan; scanned the extracted binary separately"
+  ],
+  "hardened": {
+    "all": 81,
+    "high_critical": 38,
+    "critical": 8,
+    "high": 30,
+    "os_high_critical": 0,
+    "lang_high_critical": 38,
+    "unique_high_critical_ids": 38,
+    "fixable_high_critical": 38,
+    "os_packages": 5,
+    "go_binaries_analysed": 1,
+    "size_mb": 313.6,
+    "user": "10001:10001",
+    "runs_as_root": false,
+    "shells": [],
+    "package_managers": [],
+    "file_count": 1396
+  },
+  "vanilla": {
+    "all": 665,
+    "high_critical": 144,
+    "critical": 15,
+    "high": 129,
+    "os_high_critical": 144,
+    "lang_high_critical": 0,
+    "unique_high_critical_ids": 55,
+    "fixable_high_critical": 45,
+    "os_packages": 149,
+    "go_binaries_analysed": 0,
+    "size_mb": 537.9,
+    "user": "(unset = root)",
+    "runs_as_root": true,
+    "shells": [
+      "usr/bin/bash",
+      "usr/bin/dash",
+      "usr/bin/sh"
+    ],
+    "package_managers": [
+      "usr/bin/apt-get",
+      "usr/bin/dpkg"
+    ],
+    "file_count": 10835
+  },
+  "vanilla_extracted_binary": {
+    "binaries": [
+      "etc/default/telegraf",
+      "etc/init.d/telegraf",
+      "etc/logrotate.d/telegraf",
+      "usr/bin/telegraf"
+    ],
+    "all": 81,
+    "high_critical": 38,
+    "critical": 8,
+    "high": 30,
+    "os_high_critical": 0,
+    "lang_high_critical": 38,
+    "unique_high_critical_ids": 38,
+    "fixable_high_critical": 38
+  },
+  "hardened_os": {
+    "Family": "debian",
+    "Name": "13.5"
+  },
+  "vanilla_os": {
+    "Family": "debian",
+    "Name": "12.15"
+  },
+  "status": "ok"
+}

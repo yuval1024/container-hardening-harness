@@ -1,0 +1,74 @@
+# HAProxy Upstream Test Runner
+#
+# Runs the official HAProxy VTest regression tests against the haproxy binary of
+# the image under test. Build and run it through run.sh, which reads the version
+# from the image tag and passes the pinned commit for it:
+#   ./run.sh localhost/safecontainers/haproxy:3.2.5-hardened --quick
+# HAPROXY_IMAGE, HAPROXY_VERSION and HAPROXY_COMMIT have no defaults, so a direct
+# `docker build` without them fails instead of testing one version's binary
+# against another version's reg-tests.
+
+ARG HAPROXY_IMAGE
+FROM ${HAPROXY_IMAGE} AS haproxy-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+# VTest2 build tools; the runtime libraries of the copied haproxy binary (libssl3,
+# libpcre2-8-0, zlib1g, liblua5.4-0); tools the reg-tests call (procps, curl, socat,
+# python3).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    git \
+    ca-certificates \
+    libssl3 \
+    libpcre2-8-0 \
+    zlib1g \
+    liblua5.4-0 \
+    procps \
+    curl \
+    socat \
+    python3 \
+    libpcre2-dev \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create haproxy user (same as hardened image)
+RUN groupadd -r -g 10001 haproxy \
+    && useradd -r -u 10001 -g haproxy haproxy \
+    && mkdir -p /var/lib/haproxy /var/run/haproxy \
+    && chown haproxy:haproxy /var/lib/haproxy /var/run/haproxy
+
+COPY --from=haproxy-source /usr/local/sbin/haproxy /usr/local/sbin/haproxy
+
+# VTest2 at a pinned commit, from code.vinyl-cache.org, the source that haproxy
+# master's scripts/build-vtest.sh uses.
+WORKDIR /build
+ARG VTEST2_COMMIT=5e88a054cffef10f6fc0e39a3d6574c563a6321a
+RUN git clone https://code.vinyl-cache.org/vtest/VTest2 \
+    && cd VTest2 \
+    && git checkout ${VTEST2_COMMIT} \
+    && make -j$(nproc) FLAGS="-O2 -s -Wall" \
+    && cp vtest /usr/local/bin/
+
+# Clone HAProxy source for reg-tests.
+# Stable release tags (v3.0.x, v3.2.x) are not on the GitHub mirror — they live in
+# per-branch repos at git.haproxy.org (e.g. haproxy-3.2.git).
+ARG HAPROXY_VERSION
+# Peeled commit of tag v${HAPROXY_VERSION} (run.sh passes it); the clone is plain
+# http, so the commit check is what pins the test sources.
+ARG HAPROXY_COMMIT
+WORKDIR /haproxy
+RUN if [ -z "${HAPROXY_VERSION}" ] || [ -z "${HAPROXY_COMMIT}" ]; then \
+        echo "FATAL: pass HAPROXY_VERSION and HAPROXY_COMMIT (run.sh does)" >&2; exit 1; \
+    fi \
+    && BRANCH="${HAPROXY_VERSION%.*}" \
+    && git clone --depth 1 --branch "v${HAPROXY_VERSION}" "http://git.haproxy.org/git/haproxy-${BRANCH}.git" . \
+    && test "$(git rev-parse HEAD)" = "${HAPROXY_COMMIT}"
+
+COPY expected-failures.txt /expected-failures.txt
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

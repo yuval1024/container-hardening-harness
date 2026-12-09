@@ -1,0 +1,17 @@
+# SafeContainers - PostgreSQL Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (PGDG apt packages on debian).
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=17.10
+FROM postgres:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="postgresql"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="PostgreSQL ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+    CMD ["pg_isready", "-U", "postgres"]

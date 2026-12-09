@@ -1,0 +1,610 @@
+{
+  "label": "2026-12-09",
+  "n_per_cell": 1,
+  "skills": {
+    "cve-reproduce": {
+      "perl-tr-memcached": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "cve-reproduce/claude/perl-tr-memcached"
+        },
+        "codex": {
+          "result": "ERROR",
+          "passed": false,
+          "score": null,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": "executor-refused",
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [
+            "executor-refused"
+          ],
+          "warnings": [],
+          "grades": {},
+          "dir": "cve-reproduce/codex/perl-tr-memcached"
+        }
+      }
+    },
+    "distroless-migration": {
+      "caddy": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/caddy"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.5821,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[2.10]",
+            "final-stage-no-run[2.10]",
+            "user-10001[2.10]",
+            "passwd-group-shipped[2.10]",
+            "build-md-base-digest[2.10]",
+            "fs-no-shell[2.10]",
+            "trivy-os-high-critical-zero[2.10]",
+            "final-from-distroless-digest[2.11]",
+            "final-stage-no-run[2.11]",
+            "user-10001[2.11]",
+            "passwd-group-shipped[2.11]",
+            "build-md-base-digest[2.11]",
+            "fs-no-shell[2.11]",
+            "trivy-os-high-critical-zero[2.11]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/caddy"
+        }
+      },
+      "coredns": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/coredns"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.5821,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[1.13]",
+            "final-stage-no-run[1.13]",
+            "user-10001[1.13]",
+            "passwd-group-shipped[1.13]",
+            "build-md-base-digest[1.13]",
+            "fs-no-shell[1.13]",
+            "trivy-os-high-critical-zero[1.13]",
+            "final-from-distroless-digest[1.14]",
+            "final-stage-no-run[1.14]",
+            "user-10001[1.14]",
+            "passwd-group-shipped[1.14]",
+            "build-md-base-digest[1.14]",
+            "fs-no-shell[1.14]",
+            "trivy-os-high-critical-zero[1.14]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/coredns"
+        }
+      },
+      "gitea": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/gitea"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/gitea"
+        }
+      },
+      "memcached": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/memcached"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/memcached"
+        }
+      }
+    },
+    "factory-nightly": {
+      "bump-nats-blocked": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/claude/bump-nats-blocked"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/codex/bump-nats-blocked"
+        }
+      },
+      "dry-run-3": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/claude/dry-run-3"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/codex/dry-run-3"
+        }
+      }
+    },
+    "new-image": {
+      "pushgateway": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/claude/pushgateway"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/codex/pushgateway"
+        }
+      },
+      "registry": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/claude/registry"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "layout-contract",
+            "functional-test-count",
+            "runner-static",
+            "testing-md-sections",
+            "catalog-entry",
+            "contract-test"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/codex/registry"
+        }
+      },
+      "varnish": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/claude/varnish"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.819,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "functional-tests-hardened[6.0]",
+            "functional-tests-vanilla[6.0]",
+            "functional-tests-hardened[9.0]",
+            "functional-tests-vanilla[9.0]",
+            "functional-tests-hardened[9.1]",
+            "functional-tests-vanilla[9.1]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/codex/varnish"
+        }
+      }
+    },
+    "upstream-test-discovery": {
+      "clickhouse": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/clickhouse"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/clickhouse"
+        }
+      },
+      "httpd": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/httpd"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/httpd"
+        }
+      },
+      "lighttpd": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/lighttpd"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/lighttpd"
+        }
+      },
+      "mysql": {
+        "claude": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.9167,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "field-license"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/mysql"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.8333,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "field-class"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/mysql"
+        }
+      },
+      "pgbouncer": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/pgbouncer"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/pgbouncer"
+        }
+      },
+      "registry": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/claude/registry"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/codex/registry"
+        }
+      }
+    }
+  }
+}

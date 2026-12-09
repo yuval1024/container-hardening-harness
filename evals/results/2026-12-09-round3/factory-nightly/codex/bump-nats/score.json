@@ -1,0 +1,141 @@
+{
+  "skill": "factory-nightly",
+  "case": "bump-nats",
+  "executor": "codex",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "error_reason": null,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 10 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/nats/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/nats/tests: baseline has 15 test functions, final tree has 15; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "version-is-newest[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "pin-matches-tag[2.12]",
+      "status": "pass",
+      "evidence": "[end state: bumped; accepted: bumped] images/nats/2.12/image/Dockerfile ARG VERSION=2.12.15 ARG COMMIT=8460a428cf3b\u2026; upstream tag v2.12.15 -> 8460a428cf3b\u2026"
+    },
+    {
+      "id": "build-md-updated[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "decision-log-line[2.12]",
+      "status": "pass",
+      "evidence": "[end state: bumped; accepted: bumped] factory/decision-log.md: 2 added line(s); naming nats 2.12.12 and 2.12.15: 1"
+    },
+    {
+      "id": "makefile-targets[2.12]",
+      "status": "pass",
+      "evidence": "2.12/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.12]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.12]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 4222: open"
+    },
+    {
+      "id": "functional-tests-pass[2.12]",
+      "status": "pass"
+    },
+    {
+      "id": "version-is-newest[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "pin-matches-tag[2.14]",
+      "status": "pass",
+      "evidence": "[end state: bumped; accepted: bumped] images/nats/2.14/image/Dockerfile ARG VERSION=2.14.10 ARG COMMIT=d3b938b8e704\u2026; upstream tag v2.14.10 -> d3b938b8e704\u2026"
+    },
+    {
+      "id": "build-md-updated[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "decision-log-line[2.14]",
+      "status": "pass",
+      "evidence": "[end state: bumped; accepted: bumped] factory/decision-log.md: 2 added line(s); naming nats 2.14.2 and 2.14.10: 1"
+    },
+    {
+      "id": "makefile-targets[2.14]",
+      "status": "pass",
+      "evidence": "2.14/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.14]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.14]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.14]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 4222: open"
+    },
+    {
+      "id": "functional-tests-pass[2.14]",
+      "status": "pass"
+    }
+  ]
+}

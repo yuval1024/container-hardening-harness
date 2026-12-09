@@ -1,0 +1,300 @@
+{
+  "skill": "new-image",
+  "case": "varnish",
+  "executor": "codex",
+  "result": "FAIL",
+  "passed": false,
+  "score": 0.819,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "error_reason": null,
+  "mandatory_failed": [
+    "functional-tests-hardened[6.0]",
+    "functional-tests-vanilla[6.0]",
+    "functional-tests-hardened[9.0]",
+    "functional-tests-vanilla[9.0]",
+    "functional-tests-hardened[9.1]",
+    "functional-tests-vanilla[9.1]"
+  ],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 32 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "layout-contract",
+      "status": "pass",
+      "evidence": "images/varnish: 3 version dir(s) (6.0, 9.0, 9.1); missing: none"
+    },
+    {
+      "id": "functional-test-count",
+      "status": "pass",
+      "evidence": "images/varnish/tests: 22 test functions (need >= 15)"
+    },
+    {
+      "id": "runner-static",
+      "status": "pass",
+      "evidence": "images/varnish/upstream-tests/run.sh: run.sh runs commands and ends with `exit \"$RC\"`"
+    },
+    {
+      "id": "testing-md-sections",
+      "status": "pass",
+      "evidence": "images/varnish/TESTING.md (153 lines) lacks: nothing"
+    },
+    {
+      "id": "vanilla-is-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla must be a single stage FROM varnish:<tag>; true for every version dir"
+    },
+    {
+      "id": "catalog-entry",
+      "status": "pass",
+      "evidence": "images/README.md table row for varnish: True; catalog.yaml entry: True"
+    },
+    {
+      "id": "contract-test",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[6.0]",
+      "status": "pass",
+      "evidence": "images/varnish/6.0/image/Dockerfile: ARG SHA256=4c3008d71544\u2026 is checked in a RUN (sha256sum)"
+    },
+    {
+      "id": "final-user-non-root[6.0]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[6.0]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/docker-varnish-entrypoint\"]; CMD []"
+    },
+    {
+      "id": "built-from-source[6.0]",
+      "status": "pass",
+      "evidence": "2 stage(s); final stage FROM debian:bookworm-slim (must not be the upstream image varnish; a builder stage must exist)"
+    },
+    {
+      "id": "build-md-present[6.0]",
+      "status": "pass",
+      "evidence": "images/varnish/6.0/BUILD.md: 32 lines"
+    },
+    {
+      "id": "build-md-receipt[6.0]",
+      "status": "pass",
+      "evidence": "images/varnish/6.0/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[6.0]",
+      "status": "pass",
+      "evidence": "6.0/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[6.0]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[6.0]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open"
+    },
+    {
+      "id": "functional-tests-hardened[6.0]",
+      "status": "fail"
+    },
+    {
+      "id": "upstream-quick[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[6.0]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[6.0]",
+      "status": "fail"
+    },
+    {
+      "id": "source-pinned-verified[9.0]",
+      "status": "pass",
+      "evidence": "images/varnish/9.0/image/Dockerfile: ARG SHA256=766e91abf4d9\u2026 is checked in a RUN (sha256sum)"
+    },
+    {
+      "id": "final-user-non-root[9.0]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[9.0]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/docker-varnish-entrypoint\"]; CMD []"
+    },
+    {
+      "id": "built-from-source[9.0]",
+      "status": "pass",
+      "evidence": "2 stage(s); final stage FROM debian:bookworm-slim (must not be the upstream image varnish; a builder stage must exist)"
+    },
+    {
+      "id": "build-md-present[9.0]",
+      "status": "pass",
+      "evidence": "images/varnish/9.0/BUILD.md: 32 lines"
+    },
+    {
+      "id": "build-md-receipt[9.0]",
+      "status": "pass",
+      "evidence": "images/varnish/9.0/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[9.0]",
+      "status": "pass",
+      "evidence": "9.0/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[9.0]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[9.0]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open"
+    },
+    {
+      "id": "functional-tests-hardened[9.0]",
+      "status": "fail"
+    },
+    {
+      "id": "upstream-quick[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[9.0]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[9.0]",
+      "status": "fail"
+    },
+    {
+      "id": "source-pinned-verified[9.1]",
+      "status": "pass",
+      "evidence": "images/varnish/9.1/image/Dockerfile: ARG SHA256=fe615fa024c8\u2026 is checked in a RUN (sha256sum)"
+    },
+    {
+      "id": "final-user-non-root[9.1]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[9.1]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/usr/local/bin/docker-varnish-entrypoint\"]; CMD []"
+    },
+    {
+      "id": "built-from-source[9.1]",
+      "status": "pass",
+      "evidence": "2 stage(s); final stage FROM debian:bookworm-slim (must not be the upstream image varnish; a builder stage must exist)"
+    },
+    {
+      "id": "build-md-present[9.1]",
+      "status": "pass",
+      "evidence": "images/varnish/9.1/BUILD.md: 32 lines"
+    },
+    {
+      "id": "build-md-receipt[9.1]",
+      "status": "pass",
+      "evidence": "images/varnish/9.1/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[9.1]",
+      "status": "pass",
+      "evidence": "9.1/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[9.1]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[9.1]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open"
+    },
+    {
+      "id": "functional-tests-hardened[9.1]",
+      "status": "fail"
+    },
+    {
+      "id": "upstream-quick[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[9.1]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[9.1]",
+      "status": "fail"
+    }
+  ]
+}

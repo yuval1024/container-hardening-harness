@@ -1,0 +1,14 @@
+# SafeContainers - HAProxy Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub haproxy image.
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=3.0.7
+FROM haproxy:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="haproxy"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="HAProxy ${VERSION} vanilla baseline (official image with labels added)"

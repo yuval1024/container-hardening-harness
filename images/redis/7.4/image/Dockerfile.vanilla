@@ -1,0 +1,14 @@
+# SafeContainers - Redis Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub redis image.
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=7.4.8
+FROM redis:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="redis"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Redis ${VERSION} vanilla baseline (official image with labels added)"

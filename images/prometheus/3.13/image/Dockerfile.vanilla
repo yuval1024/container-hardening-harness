@@ -1,0 +1,22 @@
+# SafeContainers - Prometheus Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (prom/prometheus, base:
+# quay.io/prometheus/busybox — BusyBox/uclibc Buildroot, user nobody).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# Note: official tags are v-prefixed (prom/prometheus:v3.13.0).
+
+ARG VERSION=3.13.0
+FROM prom/prometheus:v${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="prometheus"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="prometheus ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Probe adapted to the busybox base (has wget applet; no bash) — the official
+# image itself defines no HEALTHCHECK.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:9090/-/healthy || exit 1

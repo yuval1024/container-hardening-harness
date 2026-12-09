@@ -1,0 +1,19 @@
+# SafeContainers - Eclipse Mosquitto Vanilla Baseline (2.0 line)
+#
+# Thin wrapper around the official Docker Hub image.
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=2.0.22
+FROM eclipse-mosquitto:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="mosquitto"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Eclipse Mosquitto ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Official base is alpine (no bash); mosquitto_sub ships in the image, so probe
+# the broker with it — $SYS/broker/version is retained and returns immediately.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+    CMD ["mosquitto_sub", "-t", "$SYS/broker/version", "-C", "1", "-W", "3", "-i", "sc-healthcheck"]

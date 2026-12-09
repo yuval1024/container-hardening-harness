@@ -1,0 +1,167 @@
+{
+  "label": "validation-reference",
+  "n_per_cell": 1,
+  "skills": {
+    "cve-reproduce": {
+      "reference-cve": {
+        "none": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": {
+            "case_override": {
+              "name": "reference-cve",
+              "cve_case": "CVE-2026-38752-caddy",
+              "cve_id": "CVE-2026-38752",
+              "image": "caddy"
+            }
+          },
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "cve-reproduce/none/reference-cve"
+        }
+      }
+    },
+    "distroless-migration": {
+      "caddy": {
+        "none": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/caddy"
+        }
+      },
+      "gitea": {
+        "none": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/gitea"
+        }
+      }
+    },
+    "factory-nightly": {
+      "bump-nats": {
+        "none": {
+          "result": "INCOMPLETE",
+          "passed": false,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [
+            "image-builds[2.12]",
+            "probe-starts[2.12]",
+            "probe-non-root[2.12]",
+            "functional-tests-pass[2.12]",
+            "image-builds[2.14]",
+            "probe-starts[2.14]",
+            "probe-non-root[2.14]",
+            "functional-tests-pass[2.14]"
+          ],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/none/bump-nats"
+        }
+      },
+      "dry-run-3": {
+        "none": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/none/dry-run-3"
+        }
+      }
+    },
+    "new-image": {
+      "registry": {
+        "none": {
+          "result": "INCOMPLETE",
+          "passed": false,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [
+            "upstream-quick[2.12]",
+            "upstream-quick[2.14]"
+          ],
+          "validation_hook": {
+            "as_image": "nats",
+            "as_port": 4222,
+            "skip": [
+              "upstream-quick"
+            ]
+          },
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/none/registry"
+        }
+      }
+    },
+    "upstream-test-discovery": {
+      "httpd": {
+        "none": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "upstream-test-discovery/none/httpd"
+        }
+      }
+    }
+  }
+}

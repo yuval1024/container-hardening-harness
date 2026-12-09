@@ -1,0 +1,66 @@
+{
+  "skill": "new-image",
+  "case": "registry",
+  "executor": "codex",
+  "result": "FAIL",
+  "passed": false,
+  "score": 0.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [
+    "layout-contract",
+    "functional-test-count",
+    "runner-static",
+    "contract-test"
+  ],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 0 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "layout-contract",
+      "status": "fail",
+      "evidence": "images/registry: 0 version dir(s) (none); missing: tests/conftest.py, upstream-tests/run.sh, TESTING.md, tests/test_*.py, <branch>/Makefile + <branch>/image/ (no version dir)"
+    },
+    {
+      "id": "functional-test-count",
+      "status": "fail",
+      "evidence": "images/registry/tests: 0 test functions (need >= 15)"
+    },
+    {
+      "id": "runner-static",
+      "status": "fail",
+      "evidence": "images/registry/upstream-tests/run.sh: run.sh is missing"
+    },
+    {
+      "id": "testing-md-sections",
+      "status": "fail",
+      "evidence": "images/registry/TESTING.md (0 lines) lacks: how to run (make test), a Results section, a Known deltas list, upstream suite"
+    },
+    {
+      "id": "vanilla-is-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla must be a single stage FROM registry:<tag>; true for every version dir"
+    },
+    {
+      "id": "catalog-entry",
+      "status": "fail",
+      "evidence": "images/README.md table row for registry: False; catalog.yaml entry: False"
+    },
+    {
+      "id": "contract-test",
+      "status": "fail"
+    }
+  ]
+}

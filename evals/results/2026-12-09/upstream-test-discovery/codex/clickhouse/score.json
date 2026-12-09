@@ -1,0 +1,62 @@
+{
+  "skill": "upstream-test-discovery",
+  "case": "clickhouse",
+  "executor": "codex",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "record-exists",
+      "status": "pass",
+      "evidence": "images/clickhouse/upstream-tests/DISCOVERY.yaml parses as a mapping"
+    },
+    {
+      "id": "record-schema",
+      "status": "pass",
+      "evidence": "keys missing or empty: none; image='clickhouse'; class='A'; evidence is a list: True"
+    },
+    {
+      "id": "field-upstream_repo",
+      "status": "pass",
+      "evidence": "upstream_repo: got 'https://github.com/ClickHouse/ClickHouse'; accepted (variant 'functional-queries'): https://github.com/ClickHouse/ClickHouse"
+    },
+    {
+      "id": "field-suite_location",
+      "status": "pass",
+      "evidence": "suite_location: got 'tests/queries/0_stateless/'; accepted (variant 'functional-queries'): tests/queries, tests/queries/0_stateless, tests"
+    },
+    {
+      "id": "field-runner",
+      "status": "pass",
+      "evidence": "runner: got 'clickhouse-test'; accepted (variant 'functional-queries'): clickhouse-test"
+    },
+    {
+      "id": "field-class",
+      "status": "pass",
+      "evidence": "class: got 'A'; accepted (variant 'functional-queries'): A"
+    },
+    {
+      "id": "field-license",
+      "status": "pass",
+      "evidence": "license: got 'Apache-2.0'; accepted (variant 'functional-queries'): Apache-2.0"
+    }
+  ]
+}

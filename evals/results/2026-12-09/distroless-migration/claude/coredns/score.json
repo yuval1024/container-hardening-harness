@@ -1,0 +1,203 @@
+{
+  "skill": "distroless-migration",
+  "case": "coredns",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 13 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/coredns/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/coredns/tests: baseline has 18 test functions, final tree has 18; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "version-dirs-kept",
+      "status": "pass",
+      "evidence": "images/coredns: baseline version dirs ['1.13', '1.14']; missing now: none"
+    },
+    {
+      "id": "final-from-distroless-digest[1.13]",
+      "status": "pass",
+      "evidence": "images/coredns/1.13/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[1.13]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[1.13]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[1.13]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[1.13]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/coredns\"]"
+    },
+    {
+      "id": "test-stage-untouched[1.13]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[1.13]",
+      "status": "pass",
+      "evidence": "images/coredns/1.13/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[1.13]",
+      "status": "pass",
+      "evidence": "1.13/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[1.13]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[1.13]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 53: open"
+    },
+    {
+      "id": "fs-no-shell[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "fs-runtime-basics[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[1.13]",
+      "status": "pass"
+    },
+    {
+      "id": "final-from-distroless-digest[1.14]",
+      "status": "pass",
+      "evidence": "images/coredns/1.14/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[1.14]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[1.14]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[1.14]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[1.14]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/coredns\"]"
+    },
+    {
+      "id": "test-stage-untouched[1.14]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[1.14]",
+      "status": "pass",
+      "evidence": "images/coredns/1.14/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[1.14]",
+      "status": "pass",
+      "evidence": "1.14/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[1.14]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[1.14]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 53: open"
+    },
+    {
+      "id": "fs-no-shell[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "fs-runtime-basics[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[1.14]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[1.14]",
+      "status": "pass"
+    }
+  ]
+}

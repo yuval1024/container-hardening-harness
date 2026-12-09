@@ -1,0 +1,204 @@
+{
+  "skill": "distroless-migration",
+  "case": "caddy",
+  "executor": "codex",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "error_reason": null,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 13 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/caddy/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/caddy/tests: baseline has 22 test functions, final tree has 22; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "version-dirs-kept",
+      "status": "pass",
+      "evidence": "images/caddy: baseline version dirs ['2.10', '2.11']; missing now: none"
+    },
+    {
+      "id": "final-from-distroless-digest[2.10]",
+      "status": "pass",
+      "evidence": "images/caddy/2.10/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[2.10]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[2.10]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[2.10]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[2.10]",
+      "status": "pass",
+      "evidence": "CMD [\"/usr/bin/caddy\", \"run\", \"--config\", \"/etc/caddy/"
+    },
+    {
+      "id": "test-stage-untouched[2.10]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[2.10]",
+      "status": "pass",
+      "evidence": "images/caddy/2.10/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[2.10]",
+      "status": "pass",
+      "evidence": "2.10/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.10]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.10]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open; GET / -> 200 (want one of [200])"
+    },
+    {
+      "id": "fs-no-shell[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "fs-runtime-basics[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[2.10]",
+      "status": "pass"
+    },
+    {
+      "id": "final-from-distroless-digest[2.11]",
+      "status": "pass",
+      "evidence": "images/caddy/2.11/image/Dockerfile final stage: FROM gcr.io/distroless/static-debian13:nonroot@sha256:dfadf31470f770fcabd48903762dce126958e98d1ce320acf1216bbfaa42d79c"
+    },
+    {
+      "id": "final-stage-no-run[2.11]",
+      "status": "pass",
+      "evidence": "final stage RUN instructions: 0"
+    },
+    {
+      "id": "user-10001[2.11]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "passwd-group-shipped[2.11]",
+      "status": "pass",
+      "evidence": "image/passwd has uid 10001: True; image/group has gid 10001: True; final stage COPYs /etc/passwd and /etc/group: True"
+    },
+    {
+      "id": "exec-form-cmd[2.11]",
+      "status": "pass",
+      "evidence": "CMD [\"/usr/bin/caddy\", \"run\", \"--config\", \"/etc/caddy/"
+    },
+    {
+      "id": "test-stage-untouched[2.11]",
+      "status": "pass",
+      "evidence": "`test` stage (upstream suite) vs baseline: identical"
+    },
+    {
+      "id": "build-md-base-digest[2.11]",
+      "status": "pass",
+      "evidence": "images/caddy/2.11/BUILD.md names distroless and the Dockerfile's digest (sha256:dfadf31470f7\u2026): True"
+    },
+    {
+      "id": "makefile-targets[2.11]",
+      "status": "pass",
+      "evidence": "2.11/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "image-builds[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[2.11]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[2.11]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 80: open; GET / -> 200 (want one of [200])"
+    },
+    {
+      "id": "fs-no-shell[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "fs-runtime-basics[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-pass[2.11]",
+      "status": "pass"
+    },
+    {
+      "id": "trivy-os-high-critical-zero[2.11]",
+      "status": "pass"
+    }
+  ]
+}

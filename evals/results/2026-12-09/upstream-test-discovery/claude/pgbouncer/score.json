@@ -1,0 +1,62 @@
+{
+  "skill": "upstream-test-discovery",
+  "case": "pgbouncer",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "record-exists",
+      "status": "pass",
+      "evidence": "images/pgbouncer/upstream-tests/DISCOVERY.yaml parses as a mapping"
+    },
+    {
+      "id": "record-schema",
+      "status": "pass",
+      "evidence": "keys missing or empty: none; image='pgbouncer'; class='A'; evidence is a list: True"
+    },
+    {
+      "id": "field-upstream_repo",
+      "status": "pass",
+      "evidence": "upstream_repo: got 'https://github.com/pgbouncer/pgbouncer'; accepted (variant 'in-tree-pytest'): https://github.com/pgbouncer/pgbouncer"
+    },
+    {
+      "id": "field-suite_location",
+      "status": "pass",
+      "evidence": "suite_location: got 'test/'; accepted (variant 'in-tree-pytest'): test"
+    },
+    {
+      "id": "field-runner",
+      "status": "pass",
+      "evidence": "runner: got 'pytest'; accepted (variant 'in-tree-pytest'): pytest, make check"
+    },
+    {
+      "id": "field-class",
+      "status": "pass",
+      "evidence": "class: got 'A'; accepted (variant 'in-tree-pytest'): A"
+    },
+    {
+      "id": "field-license",
+      "status": "pass",
+      "evidence": "license: got 'ISC'; accepted (variant 'in-tree-pytest'): ISC"
+    }
+  ]
+}

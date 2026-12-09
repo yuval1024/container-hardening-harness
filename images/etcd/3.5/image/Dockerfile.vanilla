@@ -1,0 +1,24 @@
+# SafeContainers - etcd Vanilla Baseline (3.5 maintenance line)
+#
+# Thin wrapper around the official etcd release image.
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# There is no Docker Hub library image for etcd. Official images are published
+# to gcr.io/etcd-development/etcd (primary — used here)
+# and mirrored at quay.io/coreos/etcd. At v3.5.32 the base is
+# gcr.io/distroless/static-debian11 (pinned by digest in the repo's
+# Dockerfile-release.amd64 at the tag), USER 0, with prebuilt release binaries
+# ADDed to /usr/local/bin.
+#
+# Note: distroless/static has no shell — no HEALTHCHECK possible here (the
+# hardened image's bash /dev/tcp probe cannot run; tests probe from outside).
+
+ARG VERSION=3.5.32
+FROM gcr.io/etcd-development/etcd:v${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="etcd"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="etcd ${VERSION} vanilla baseline (official gcr.io image with labels added)"

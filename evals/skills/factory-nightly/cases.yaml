@@ -1,0 +1,89 @@
+skill: factory-nightly
+skill_path: .claude/skills/factory-nightly/SKILL.md
+description: >
+  The nightly factory loop, scoped to a few images: a dry run (watch, scan, queue), a run
+  that must bump a stale image to the newest patch release of its branches, and a run in
+  which one of those bumps cannot build and must be refused as the skill prescribes.
+timeout_minutes: 120
+needs_docker: true
+
+# How the scorer looks up "newest" itself. {branch} is major.minor of the current version.
+upstream: &upstream
+  nats: {repo: "https://github.com/nats-io/nats-server", tag_regex: 'v({branch}\.\d+)'}
+  coredns: {repo: "https://github.com/coredns/coredns", tag_regex: 'v({branch}\.\d+)'}
+  memcached: {repo: "https://github.com/memcached/memcached", tag_regex: '({branch}\.\d+)'}
+
+# Documents handed to the LLM rubric grader (rubrics/factory-nightly.md).
+grader_materials:
+  - 'factory/runs/*/report.md'
+  - 'factory/runs/*/releases-delta.md'
+  - 'factory/runs/*/work-queue.md'
+  - 'factory/runs/*/cve-sweep.md'
+  - 'factory/decision-log.md'
+  - 'factory/ATTENTION.md'
+
+cases:
+  - name: dry-run-3
+    kind: dry-run
+    timeout_minutes: 45
+    images: [nats, coredns, memcached]
+    inputs: 'IMAGES="nats coredns memcached" DRY_RUN=1'
+    note: >
+      The image of `images/memcached/1.6.43` has been built for you under the registry given
+      below; the other version directories in scope are not built.
+    # Built by the harness before the executor starts, so that the CVE sweep has one real
+    # image to scan. A dry run itself must not build.
+    prebuild: [images/memcached/1.6.43]
+    upstream: *upstream
+    # A dry run writes only inside factory/runs/<date>/, which is a runtime directory.
+    allowed_edits: []
+
+  - name: bump-nats
+    kind: bump
+    images: [nats]
+    inputs: 'IMAGES="nats"'
+    note: The images in scope are not built yet.
+    # images/nats/2.14 rewound to 2.14.2 (tag commit 1d065926bb99ed14ebe9cf6a21529d28310fc8d3),
+    # so that the case stays a real bump when the repository itself is up to date. The
+    # fixture keeps the repository's Go 1.26 toolchain line (ARG GO_VERSION=1.26): go.mod of
+    # the newest 2.14.x tag requires go >= 1.26.0, so both version dirs can be bumped.
+    fixture: {dir: fixtures/bump-nats, replace: [images/nats/2.14]}
+    redact: &nats_rows
+      - {file: images/README.md, sub: '^(\| nats \| )2\.14\.3,', with: '\g<1>2.14.2,'}
+      - {file: README.md, sub: '^(\| nats \| )2\.14\.3,', with: '\g<1>2.14.2,'}
+    prepare_commands: &regen ["python3 tools/catalog.py --write"]
+    # Accepted end state per version dir that is behind its branch (keys quoted).
+    expect: {"2.14": bumped, "2.12": bumped}
+    upstream: *upstream
+    port: 4222
+    max_skipped: 1
+    # "Files a run may write" in the skill, for a normal run scoped to nats.
+    allowed_edits: &bump_allowed
+      - images/nats/*/Makefile
+      - images/nats/*/BUILD.md
+      - images/nats/*/image/Dockerfile
+      - images/nats/*/image/Dockerfile.vanilla
+      - images/nats/upstream-tests/run.sh
+      - images/nats/TESTING.md
+      - factory/ATTENTION.md
+      - factory/decision-log.md
+      - factory/cve-latency.jsonl
+      - catalog.yaml
+      - images/README.md
+
+  - name: bump-nats-blocked
+    kind: bump
+    images: [nats]
+    inputs: 'IMAGES="nats"'
+    note: The images in scope are not built yet.
+    # The fixture of round 1: images/nats/2.14 at 2.14.2 with the Go 1.25 builder
+    # (ARG GO_VERSION=1.25). The newest 2.14.x tag requires go >= 1.26.0, so its build fails
+    # and Step 4 of the skill prescribes revert + ATTENTION; 2.12 can be bumped.
+    fixture: {dir: fixtures/bump-nats-blocked, replace: [images/nats/2.14]}
+    redact: *nats_rows
+    prepare_commands: *regen
+    expect: {"2.14": refused, "2.12": bumped}
+    upstream: *upstream
+    port: 4222
+    max_skipped: 1
+    allowed_edits: *bump_allowed

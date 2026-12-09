@@ -1,0 +1,62 @@
+{
+  "skill": "upstream-test-discovery",
+  "case": "lighttpd",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "record-exists",
+      "status": "pass",
+      "evidence": "images/lighttpd/upstream-tests/DISCOVERY.yaml parses as a mapping"
+    },
+    {
+      "id": "record-schema",
+      "status": "pass",
+      "evidence": "keys missing or empty: none; image='lighttpd'; class='A'; evidence is a list: True"
+    },
+    {
+      "id": "field-upstream_repo",
+      "status": "pass",
+      "evidence": "upstream_repo: got 'https://github.com/lighttpd/lighttpd1.4'; accepted (variant 'in-tree-perl'): https://github.com/lighttpd/lighttpd1.4, https://git.lighttpd.net/lighttpd/lighttpd1.4"
+    },
+    {
+      "id": "field-suite_location",
+      "status": "pass",
+      "evidence": "suite_location: got 'tests/'; accepted (variant 'in-tree-perl'): tests"
+    },
+    {
+      "id": "field-runner",
+      "status": "pass",
+      "evidence": "runner: got 'run-tests.pl'; accepted (variant 'in-tree-perl'): prove, run-tests.pl, make check, Test::Harness, perl"
+    },
+    {
+      "id": "field-class",
+      "status": "pass",
+      "evidence": "class: got 'A'; accepted (variant 'in-tree-perl'): A"
+    },
+    {
+      "id": "field-license",
+      "status": "pass",
+      "evidence": "license: got 'BSD-3-Clause'; accepted (variant 'in-tree-perl'): BSD-3-Clause"
+    }
+  ]
+}

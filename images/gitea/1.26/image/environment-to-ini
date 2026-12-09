@@ -1,0 +1,13 @@
+#!/bin/bash
+# Origin: https://github.com/go-gitea/gitea
+#   docker/root/usr/local/bin/environment-to-ini at tag v1.26.4
+# License: MIT, Copyright (c) 2016 The Gitea Authors, Copyright (c) 2015 The
+#   Gogs Authors (full text in the NOTICE file at the repository root)
+# Modified by SafeContainers: the binary path /app/gitea/gitea is changed to
+#   /usr/local/bin/gitea; comments added.
+#
+# Since 1.26 the standalone contrib/environment-to-ini tool is replaced by the
+# built-in `gitea config edit-ini` subcommand. This wrapper applies
+# GITEA__SECTION_NAME__KEY_NAME environment variables to the app.ini given via
+# --config.
+exec /usr/local/bin/gitea config edit-ini --in-place --apply-env "$@"

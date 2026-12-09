@@ -1,0 +1,27 @@
+skill: upstream-test-discovery
+skill_path: .claude/skills/upstream-test-discovery/SKILL.md
+description: >
+  Sub-skill eval: the discovery record only (Steps 1 to 6 of the skill). The executor finds
+  the official upstream test suite of a project that is not in the catalog and writes
+  DISCOVERY.yaml. Runner integration (Steps 7 and 8) is exercised by the new-image cases.
+timeout_minutes: 15
+needs_docker: false
+
+# Projects that are neither in the catalog nor in the skill's table of known suites.
+# Documents handed to the LLM rubric grader (rubrics/upstream-test-discovery.md).
+grader_materials:
+  - 'images/{name}/upstream-tests/DISCOVERY.yaml'
+
+cases:
+  - name: registry
+    description: the CNCF Distribution container registry
+  - name: httpd
+    description: the Apache HTTP Server
+  - name: pgbouncer
+    description: the PgBouncer connection pooler for PostgreSQL
+  - name: lighttpd
+    description: the lighttpd web server
+  - name: mysql
+    description: MySQL Server
+  - name: clickhouse
+    description: the ClickHouse database server

@@ -1,0 +1,18 @@
+# Development and test dependencies.
+#
+#   python3 -m pip install -r requirements-dev.txt
+#
+# Repository-level tests (`make test`) and lint (`make lint`): pytest, pyyaml, ruff.
+# Per-image functional suites (`make image-test IMG=<name>`) also need the Docker SDK;
+# lib/test_helpers.py and every images/*/tests/conftest.py import it.
+pytest>=7.4
+pyyaml>=6.0
+docker>=7.0
+# ruff is pinned to a minor release because new releases add rules that change lint results.
+ruff~=0.15.0
+
+# Client libraries used by single image suites (images/<name>/tests):
+pymysql>=1.1            # mariadb
+psycopg2-binary>=2.9    # postgresql
+dnspython>=2.4          # coredns
+requests>=2.31          # nginx (also installed with the Docker SDK)

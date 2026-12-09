@@ -1,0 +1,16 @@
+# SafeContainers - NATS Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (scratch-based, prebuilt binary).
+# Purpose: CVE comparison baseline and compatibility testing.
+# NOTE: the official image is FROM scratch — no shell — so no HEALTHCHECK here
+# (the hardened image's bash /dev/tcp probe cannot run; tests probe from outside).
+
+ARG VERSION=2.14.2
+FROM nats:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="nats"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="nats-server ${VERSION} vanilla baseline (unmodified official image)"

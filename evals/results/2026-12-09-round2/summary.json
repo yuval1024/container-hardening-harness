@@ -1,0 +1,162 @@
+{
+  "label": "2026-12-09-round2",
+  "n_per_cell": 1,
+  "skills": {
+    "distroless-migration": {
+      "caddy": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/caddy"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/caddy"
+        }
+      },
+      "coredns": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/claude/coredns"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/codex/coredns"
+        }
+      }
+    },
+    "factory-nightly": {
+      "bump-nats": {
+        "claude": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.8125,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "version-is-newest[2.14]",
+            "pin-matches-tag[2.14]",
+            "build-md-updated[2.14]",
+            "decision-log-line[2.14]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/claude/bump-nats"
+        },
+        "codex": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.625,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [
+            "version-is-newest[2.12]",
+            "pin-matches-tag[2.12]",
+            "build-md-updated[2.12]",
+            "decision-log-line[2.12]",
+            "version-is-newest[2.14]",
+            "pin-matches-tag[2.14]",
+            "build-md-updated[2.14]",
+            "decision-log-line[2.14]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/codex/bump-nats"
+        }
+      }
+    },
+    "new-image": {
+      "registry": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/claude/registry"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "new-image/codex/registry"
+        }
+      }
+    }
+  }
+}

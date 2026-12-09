@@ -1,0 +1,20 @@
+# SafeContainers - Valkey Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image. Note: valkey is published
+# under the valkey/valkey namespace (vendor org) — there is no library/valkey.
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=8.1.8
+FROM valkey/valkey:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="valkey"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Valkey ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Official image defines no HEALTHCHECK; we add the same probe as the hardened
+# image (valkey-cli is present, base is debian trixie-slim so shell form works).
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD valkey-cli ping || exit 1

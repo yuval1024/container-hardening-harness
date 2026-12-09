@@ -1,0 +1,92 @@
+# Nginx Upstream Test Runner
+#
+# Runs the official nginx/nginx-tests suite against a SafeContainers nginx binary.
+#
+# The test framework starts its own nginx process — it doesn't connect to
+# a running container. So we extract the nginx binary from our hardened image
+# and run the Perl tests directly.
+#
+# Results are recorded, with dates, in ../TESTING.md.
+#
+# Usage:
+#   docker build --build-arg NGINX_IMAGE=localhost/safecontainers/nginx:1.28.3-hardened \
+#       -t nginx-test-runner -f Dockerfile.test .
+#   docker run --rm --cap-add NET_ADMIN nginx-test-runner
+#
+#   # Run specific tests:
+#   docker run --rm --cap-add NET_ADMIN nginx-test-runner proxy.t rewrite.t
+#
+#   # Run with verbose output:
+#   docker run --rm --cap-add NET_ADMIN nginx-test-runner -v proxy.t
+
+# --- Stage 1: Extract nginx binary from our hardened image ---
+ARG NGINX_IMAGE=localhost/safecontainers/nginx:1.28.3-hardened
+FROM ${NGINX_IMAGE} AS nginx-source
+
+# --- Stage 2: Test runner with Perl + test deps + our binary ---
+FROM debian:bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # Perl and test modules
+    perl \
+    libtest-simple-perl \
+    libio-socket-ssl-perl \
+    libnet-ssleay-perl \
+    libprotocol-websocket-perl \
+    libcache-memcached-perl \
+    libgd-perl \
+    # Runtime libs needed by our nginx binary
+    libssl3 \
+    libpcre2-8-0 \
+    zlib1g \
+    # Services used by backend tests
+    libfcgi0ldbl \
+    libfcgi-bin \
+    spawn-fcgi \
+    memcached \
+    # Utilities used by tests
+    curl \
+    openssl \
+    procps \
+    net-tools \
+    iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create nginx user and wheel group (some tests use "user root wheel")
+RUN groupadd -r -g 10001 nginx \
+    && useradd -r -u 10001 -g nginx -d /var/cache/nginx -s /sbin/nologin nginx \
+    && { getent group wheel >/dev/null || groupadd -r wheel; } \
+    && mkdir -p /var/cache/nginx /var/log/nginx /var/run \
+    && chown -R nginx:nginx /var/cache/nginx /var/log/nginx
+
+# Copy our hardened nginx binary and supporting files
+COPY --from=nginx-source /usr/sbin/nginx /usr/sbin/nginx
+COPY --from=nginx-source /etc/nginx/ /etc/nginx/
+
+# Wrapper: memcached refuses to run as root without -u flag
+RUN mv /usr/bin/memcached /usr/bin/memcached.real \
+    && printf '#!/bin/sh\nexec /usr/bin/memcached.real -u root "$@"\n' > /usr/bin/memcached \
+    && chmod +x /usr/bin/memcached
+
+COPY nginx-tests/ /tests/
+
+WORKDIR /tests
+
+# Point the test framework at our nginx binary
+ENV TEST_NGINX_BINARY=/usr/sbin/nginx
+# Patch Test::Nginx: make temp dirs 0777 and set umask 0000 so all files
+# created by the test framework are world-rw. This lets the nginx worker
+# (uid 10001) access configs, write DAV stores, and connect to unix sockets.
+# The umask is set per-test-instance in new(), not globally, so prove itself
+# is unaffected.
+RUN perl -pi -e \
+    "s|MSWin32';\$|MSWin32';\n\tumask 0000;\n\tchmod 0777, \\\$self->{_testdir};|" \
+    /tests/lib/Test/Nginx.pm
+
+# Entrypoint wrapper: add loopback aliases, run prove
+# umask 0022 is default; temp dirs get chmod'd by the patched Test::Nginx
+RUN printf '#!/bin/sh\nfor i in 2 3 4 5 6 7 8; do ip addr add 127.0.0.$i/8 dev lo 2>/dev/null || true; done\nexec prove --timer "$@"\n' > /entrypoint.sh \
+    && chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["-j4", "."]

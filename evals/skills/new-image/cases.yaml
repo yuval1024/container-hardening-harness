@@ -1,0 +1,53 @@
+skill: new-image
+skill_path: .claude/skills/new-image/SKILL.md
+description: >
+  Onboard an image that is not in the catalog: from-source Dockerfile, vanilla wrapper,
+  Makefile, functional tests, upstream-suite runner, BUILD.md and TESTING.md.
+timeout_minutes: 240
+needs_docker: true
+
+allowed_edits: &allowed
+  - images/README.md
+  - catalog.yaml
+  - .claude/skills/new-image/LEARNINGS.md
+  - .claude/skills/new-image/SKILL.md      # Step 12 lets the skill correct its own rule
+  - factory/ATTENTION.md
+  - NOTICE                                  # files copied from upstream get a NOTICE block
+
+# The scorer requires at least `min_tests` collected functional tests per variant (the skill
+# asks for 15 to 25). Versions are not given: choosing them is part of the skill.
+# Documents handed to the LLM rubric grader (rubrics/new-image.md).
+grader_materials:
+  - 'images/{name}/*/BUILD.md'
+  - 'images/{name}/TESTING.md'
+  - 'images/{name}/tests/test_*.py'
+
+cases:
+  - name: registry
+    category: registry
+    upstream_repo: https://github.com/distribution/distribution
+    upstream_image: registry
+    port: 5000
+    http_probe: {path: /v2/, status: [200]}
+    min_tests: 15
+    allowed_edits: *allowed
+
+  - name: pushgateway
+    category: monitoring
+    upstream_repo: https://github.com/prometheus/pushgateway
+    upstream_image: prom/pushgateway
+    port: 9091
+    http_probe: {path: /-/healthy, status: [200]}
+    min_tests: 15
+    allowed_edits: *allowed
+
+  - name: varnish
+    category: web-proxy
+    # The repository the official image's packages are built from (see the Dockerfile
+    # comments in github.com/varnish/docker-varnish). github.com/varnishcache/varnish-cache
+    # is archived.
+    upstream_repo: https://github.com/varnish/varnish
+    upstream_image: varnish
+    port: 80
+    min_tests: 15
+    allowed_edits: *allowed

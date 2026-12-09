@@ -1,0 +1,99 @@
+{
+ "SchemaVersion": 2,
+ "ArtifactName": "localhost/safecontainers/haproxy:3.2.5-hardened",
+ "ArtifactType": "container_image",
+ "Metadata": {
+  "OS": {
+   "Family": "debian",
+   "Name": "12.15"
+  }
+ },
+ "Results": [
+  {
+   "Target": "localhost/safecontainers/haproxy:3.2.5-hardened (debian 12.15)",
+   "Class": "os-pkgs",
+   "Type": "debian",
+   "Packages": [
+    {
+     "Name": "adduser",
+     "Version": "3.134"
+    },
+    {
+     "Name": "apt",
+     "Version": "2.6.2"
+    },
+    {
+     "Name": "base-files",
+     "Version": "12.4+deb12u15"
+    }
+   ],
+   "Vulnerabilities": [
+    {
+     "VulnerabilityID": "CVE-2011-3374",
+     "PkgName": "apt",
+     "InstalledVersion": "2.6.2",
+     "Status": "affected",
+     "Severity": "LOW",
+     "Title": "It was found that apt-key in apt, all versions, do not correctly valid ...",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2011-3374"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-53613",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.38.1-5+deb12u3",
+     "Status": "affected",
+     "Severity": "HIGH",
+     "Title": "util-linux: TOCTOU in the mount program via ancestor directory swap on target path",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-53613"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-13595",
+     "PkgName": "bsdutils",
+     "InstalledVersion": "1:2.38.1-5+deb12u3",
+     "Status": "affected",
+     "Severity": "MEDIUM",
+     "Title": "util-linux: util-linux: heap use-after-free in libblkid nested partition probing",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-13595"
+    },
+    {
+     "VulnerabilityID": "CVE-2026-12064",
+     "PkgName": "curl",
+     "InstalledVersion": "7.88.1-10+deb12u15",
+     "Status": "fix_deferred",
+     "Severity": "HIGH",
+     "Title": "curl: curl: SSH host verification bypass when using schemeless URLs with SFTP/SCP",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-12064"
+    },
+    {
+     "VulnerabilityID": "CVE-2025-6020",
+     "PkgName": "libpam-modules",
+     "InstalledVersion": "1.5.2-6+deb12u2",
+     "FixedVersion": "1.5.2-6+deb12u3",
+     "Status": "fixed",
+     "Severity": "HIGH",
+     "Title": "linux-pam: Linux-pam directory Traversal",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-6020"
+    },
+    {
+     "VulnerabilityID": "CVE-2024-22365",
+     "PkgName": "libpam-modules",
+     "InstalledVersion": "1.5.2-6+deb12u2",
+     "FixedVersion": "1.5.2-6+deb12u3",
+     "Status": "fixed",
+     "Severity": "MEDIUM",
+     "Title": "pam: allowing unprivileged user to block another user namespace",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-22365"
+    },
+    {
+     "VulnerabilityID": "CVE-2023-45853",
+     "PkgName": "zlib1g",
+     "InstalledVersion": "1:1.2.13.dfsg-1+deb12u1",
+     "Status": "will_not_fix",
+     "Severity": "CRITICAL",
+     "Title": "zlib: integer overflow and resultant heap-based buffer overflow in zipOpenNewFileInZip4_6",
+     "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2023-45853"
+    }
+   ]
+  }
+ ]
+}

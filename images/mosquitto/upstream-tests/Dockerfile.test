@@ -1,0 +1,99 @@
+# Mosquitto Upstream Test Runner (Class A — embedded)
+#
+# Runs the official mosquitto test/broker suite (Python, spawns the broker
+# binary at <tree>/src/mosquitto) against the binary shipped in a
+# SafeContainers image. The suite needs the source tree at the matching
+# version (test helpers, per-test .conf files, C auth plugins, ssl certs), so
+# we build the tree the same way upstream CI does (mosquitto-make.yml: plain
+# `make`, config.mk defaults; minus man pages), then replace src/mosquitto —
+# and the in-tree plugin .so files — with the shipped bits.
+#
+# Pinning: the source tree comes from the same SHA256-pinned release tarball
+# as the image build (run.sh passes the version→SHA mapping); no repo is
+# cloned at a floating ref. ptest.py itself bounds parallelism (max 20
+# concurrent tests), retries flaky tests up to 5x and kills any test after
+# 3 minutes.
+#
+# Usage: run.sh builds this image with the matching version and checksum and runs it:
+#   ./run.sh localhost/safecontainers/mosquitto:2.1.2-hardened [--quick]
+
+ARG MOSQUITTO_IMAGE=localhost/safecontainers/mosquitto:2.1.2-hardened
+FROM ${MOSQUITTO_IMAGE} AS mosquitto-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+# Mirrors upstream CI (.github/workflows/mosquitto-make.yml) minus docs
+# tooling (docbook-xsl/xsltproc — we build WITH_DOCS=no), coverage (lcov),
+# gmock (mock/ not built when driving test/broker directly), cunit (unit/
+# suite tests source code, not the shipped binary) and microsocks (lib/client
+# SOCKS tests only).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    ca-certificates \
+    curl \
+    libargon2-dev \
+    libc-ares-dev \
+    libcjson-dev \
+    libedit-dev \
+    libmicrohttpd-dev \
+    libsqlite3-dev \
+    libssl-dev \
+    libwrap0-dev \
+    openssl \
+    procps \
+    python3 \
+    python3-paho-mqtt \
+    python3-psutil \
+    uuid-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG MOSQUITTO_VERSION=2.1.2
+ARG MOSQUITTO_SHA256=fd905380691ac65ea5a93779e8214941829e3d6e038d5edff9eac5fd74cbed02
+
+WORKDIR /usr/src/mosquitto
+
+RUN curl -fsSL -o mosq.tar.gz "https://mosquitto.org/files/source/mosquitto-${MOSQUITTO_VERSION}.tar.gz" \
+    && echo "${MOSQUITTO_SHA256}  mosq.tar.gz" | sha256sum -c - \
+    && tar --strip=1 -xzf mosq.tar.gz \
+    && rm mosq.tar.gz
+
+# Build the tree with upstream CI's flags (config.mk defaults, docs off), then
+# compile the broker suite's C helpers (auth plugins etc.).
+RUN make -j "$(nproc)" WITH_DOCS=no \
+    && make -C test/broker test-compile WITH_DOCS=no
+
+# Replace the in-tree broker with the shipped binary and overlay each shipped
+# plugin .so on the in-tree one (mosquitto_dynamic_security.so ->
+# plugins/dynamic-security/mosquitto_dynamic_security.so, etc.) so the suite
+# exercises shipped bits. A shipped plugin without an in-tree counterpart, or a
+# copy that fails or differs, fails the build: the suite never silently tests
+# the in-tree plugin instead.
+COPY --from=mosquitto-source /usr/sbin/mosquitto /usr/local/bin/mosquitto-under-test
+COPY --from=mosquitto-source /usr/lib/mosquitto_*.so /usr/local/lib/mosquitto-plugins/
+RUN cp /usr/local/bin/mosquitto-under-test src/mosquitto \
+    && for so in /usr/local/lib/mosquitto-plugins/mosquitto_*.so; do \
+        base=$(basename "$so" .so); \
+        dest="plugins/$(echo "${base#mosquitto_}" | tr '_' '-')/${base}.so"; \
+        if [ ! -f "$dest" ]; then \
+            echo "FATAL: shipped ${base}.so has no in-tree counterpart at $dest" >&2; exit 1; \
+        fi; \
+        { cp "$so" "$dest" && cmp "$so" "$dest"; } || exit 1; \
+        echo "overlaid $dest"; \
+    done \
+    && ./src/mosquitto -h | head -n1 \
+    && ./src/mosquitto -h | grep -F "mosquitto version ${MOSQUITTO_VERSION}"
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Run the suite as non-root, like upstream CI does (a GitHub Actions runner
+# user; the uid itself does not matter). Run as root, the broker drops privileges to 'mosquitto'/'nobody'
+# and cannot write per-test persistence .db files into the tree —
+# 06-bridge-*/15-persist-* fail with "Permission denied".
+RUN useradd -m -u 1000 tester \
+    && chown -R tester:tester /usr/src/mosquitto
+USER tester
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

@@ -1,0 +1,38 @@
+[project]
+name = "safecontainers"
+version = "0.1.0"
+description = "Hardened, from-source rebuilds of popular container images, with the tooling to build, test and compare them"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+keywords = ["containers", "docker", "security", "cve", "hardening", "distroless"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Software Distribution",
+]
+
+# Nothing is installed from this repository: tools/ holds standalone scripts and
+# lib/test_helpers.py is imported by path from the image test suites.
+# Development dependencies are listed in requirements-dev.txt.
+[tool.setuptools]
+packages = []
+
+# Repository-level tests only (no docker, no network): `make test` or `pytest`, which run
+# tests/ and the eval harness's tests (evals/tests/) in one session.
+# The per-image functional suites live in images/<name>/tests/ and are run by the
+# per-version Makefiles against a built image (`make image-test IMG=<name>`); they pass
+# their test file explicitly, so `testpaths` does not apply to them.
+[tool.pytest.ini_options]
+testpaths = ["tests", "evals/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]

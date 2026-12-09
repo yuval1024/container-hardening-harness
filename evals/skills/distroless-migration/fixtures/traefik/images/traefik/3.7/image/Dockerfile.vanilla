@@ -1,0 +1,25 @@
+# SafeContainers - Traefik Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (alpine base + prebuilt
+# release binary — upstream does not compile in the image build; see
+# github.com/traefik/traefik-library-image).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# NOTE: Docker Hub publishes both v-prefixed (traefik:v3.7.6) and unprefixed
+# (traefik:3.7.6) tags; the v-prefixed form is the canonical one used here.
+
+ARG VERSION=3.7.6
+FROM traefik:v${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="traefik"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="traefik ${VERSION} vanilla baseline (unmodified official image)"
+
+# busybox nc TCP-connect probe — the official image is alpine (no bash for a
+# /dev/tcp probe) and traefik's default :80 entrypoint answers 404 on /, which
+# busybox wget would treat as failure. Connect success is the liveness signal.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD nc -w 2 127.0.0.1 80 </dev/null || exit 1

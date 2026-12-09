@@ -1,0 +1,12 @@
+{
+  "image": "blackbox-exporter",
+  "branch": "0.28",
+  "version": "0.28.0",
+  "tag": "localhost/safecontainers/blackbox-exporter:0.28.0-hardened",
+  "vanilla_tag": "localhost/safecontainers/blackbox-exporter:0.28.0-vanilla",
+  "upstream_ref": "prom/blackbox-exporter:v0.28.0",
+  "scanned_at": "2026-12-08T22:47:38Z",
+  "notes": [],
+  "status": "failed",
+  "error": "make build failed (see out/blackbox-exporter/0.28.0/build.log)"
+}

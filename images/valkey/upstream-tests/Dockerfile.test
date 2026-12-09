@@ -1,0 +1,56 @@
+# Valkey Upstream Test Runner (Class A — embedded)
+#
+# Runs the official Valkey TCL test suite (tests/ in the main repo) against the
+# binaries shipped in a SafeContainers image. The suite needs the full source
+# tree at the matching version (tests/test_helper.tcl spawns src/valkey-server),
+# so we clone the repo at the pinned tag commit and symlink our shipped
+# binaries into src/ where the harness expects them.
+#
+# Usage: run.sh builds this image with the pinned version and commit and runs it:
+#   ./run.sh localhost/safecontainers/valkey:9.1.0-hardened [--quick]
+
+ARG VALKEY_IMAGE=localhost/safecontainers/valkey:9.1.0-hardened
+FROM ${VALKEY_IMAGE} AS valkey-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+# TCL harness dependencies (tcl-tls needed by the suite's TLS helpers)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tcl \
+    tcl-tls \
+    git \
+    ca-certificates \
+    procps \
+    net-tools \
+    libssl3 \
+    libsystemd0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=valkey-source /usr/local/bin/ /usr/local/bin/
+
+# Clone the Valkey source at the pinned tag (tests expect the full repo layout).
+# Valkey release tags are lightweight (tag hash == commit hash, no v prefix);
+# the rev-parse assertion pins the tree to the exact commit passed by run.sh.
+ARG VALKEY_VERSION=9.1.0
+ARG VALKEY_COMMIT=c9e8005e9d0ec817e26c7db318861cb821409249
+WORKDIR /valkey
+RUN git clone --depth 1 --branch ${VALKEY_VERSION} https://github.com/valkey-io/valkey.git . \
+    && test "$(git rev-parse HEAD)" = "${VALKEY_COMMIT}"
+
+# Symlink the shipped binaries into the location the harness spawns them from, and
+# fail when the shipped server is not the version of the cloned test tree.
+RUN ln -sf /usr/local/bin/valkey-server src/valkey-server \
+    && ln -sf /usr/local/bin/valkey-cli src/valkey-cli \
+    && ln -sf /usr/local/bin/valkey-benchmark src/valkey-benchmark \
+    && ln -sf /usr/local/bin/valkey-check-aof src/valkey-check-aof \
+    && ln -sf /usr/local/bin/valkey-check-rdb src/valkey-check-rdb \
+    && ln -sf /usr/local/bin/valkey-sentinel src/valkey-sentinel \
+    && src/valkey-server --version \
+    && src/valkey-server --version | grep -qF "v=${VALKEY_VERSION} "
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

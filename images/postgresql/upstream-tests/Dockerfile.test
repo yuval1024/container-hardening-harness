@@ -1,0 +1,66 @@
+# PostgreSQL Upstream Test Runner (Class A — external server mode)
+#
+# Builds pg_regress + the regression test suite from the identical patch release as
+# the image under test (expected-output files are version-exact), then runs the
+# suite against a RUNNING SafeContainers postgres container over TCP.
+#
+# Known-good environment per pg_regress-in-Docker practice:
+#   - TCP, never the unix socket (--host)
+#   - server initdb'd with --no-locale (LANG=C) and timezone UTC
+#   - superuser role "postgres"
+#
+# Usage: driven by run.sh
+
+ARG PG_VERSION=18.4
+
+FROM debian:bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bison \
+    build-essential \
+    ca-certificates \
+    curl \
+    dpkg-dev \
+    flex \
+    libicu-dev \
+    libreadline-dev \
+    libssl-dev \
+    pkg-config \
+    tzdata \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG PG_VERSION
+# Same SHA256 the hardened Dockerfile of this version verifies (run.sh passes it).
+ARG PG_SHA256
+
+WORKDIR /usr/src/postgresql
+RUN curl -fsSL -o pg.tar.bz2 \
+        "https://ftp.postgresql.org/pub/source/v${PG_VERSION}/postgresql-${PG_VERSION}.tar.bz2" \
+    && echo "${PG_SHA256}  pg.tar.bz2" | sha256sum -c - \
+    && tar -xjf pg.tar.bz2 --strip-components=1 \
+    && rm pg.tar.bz2
+
+# Minimal configure — pg_regress + psql only need core options. ICU enabled so the
+# suite's collation-adjacent expectations align with the server (built with ICU).
+RUN gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)" \
+    && ./configure \
+        --build="$gnuArch" \
+        --disable-rpath \
+        --with-icu \
+        --with-openssl \
+        --with-readline \
+        --with-system-tzdata=/usr/share/zoneinfo \
+        --prefix=/usr/local \
+    && make -j"$(nproc)" \
+    && make -C src/test/regress all \
+    && make -C src/bin/psql install \
+    && make -C src/interfaces install \
+    && ldconfig
+
+ENV LANG=C
+ENV TZ=UTC
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]

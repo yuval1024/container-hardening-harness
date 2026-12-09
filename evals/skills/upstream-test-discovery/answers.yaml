@@ -1,0 +1,138 @@
+# Ground truth for the upstream-test-discovery cases. Not copied into the executor's workdir.
+#
+# Every value was checked by hand against the upstream repository on 2026-12-08 (GitHub
+# contents and licence API, file contents at the default branch). `evidence` gives the URL
+# that shows each field. Re-verify when a case starts failing for every executor: upstream
+# projects move their suites.
+#
+# Scoring (see score.py): per field, the executor's value must equal one accepted value
+# after normalisation (URLs: scheme, case, `.git`, `/tree/<ref>` removed; paths: `./`,
+# trailing `/`, `/...` removed). `runner` passes when it contains one accepted token.
+# `class` follows wiki/how-it-works/testing.md: A = the suite can drive an
+# existing binary or a running server; B = the tests compile the product's code in-process.
+# When a project has two legitimate suites, each is a variant; the best match is scored.
+answers:
+  registry:
+    variants:
+      - id: in-tree-go-tests
+        upstream_repo: [https://github.com/distribution/distribution]
+        suite_location: [".", "./...", registry, registry/handlers, registry/storage]
+        runner: ["go test", "make test"]
+        class: [B]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/distribution/distribution
+          suite_location: https://github.com/distribution/distribution/blob/main/Makefile
+          runner: https://github.com/distribution/distribution/blob/main/Makefile
+          class: https://github.com/distribution/distribution/blob/main/Makefile
+          license: https://api.github.com/repos/distribution/distribution/license
+      - id: oci-conformance
+        upstream_repo: [https://github.com/distribution/distribution]
+        suite_location:
+          - https://github.com/opencontainers/distribution-spec
+          - https://github.com/opencontainers/distribution-spec/conformance
+        runner: [conformance, "go test"]
+        class: [A]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/distribution/distribution
+          suite_location: https://github.com/distribution/distribution/blob/main/.github/workflows/conformance.yml
+          runner: https://github.com/opencontainers/distribution-spec/tree/main/conformance
+          class: https://github.com/distribution/distribution/blob/main/.github/workflows/conformance.yml
+          license: https://api.github.com/repos/opencontainers/distribution-spec/license
+  httpd:
+    variants:
+      - id: perl-framework
+        upstream_repo: [https://github.com/apache/httpd]
+        suite_location: [https://github.com/apache/httpd-tests, https://github.com/apache/httpd-tests/t]
+        runner: ["t/TEST", "Apache::Test", "Apache-Test", prove, perl]
+        class: [A]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/apache/httpd
+          suite_location: https://github.com/apache/httpd-tests
+          runner: https://github.com/apache/httpd-tests/blob/trunk/README.md
+          class: https://github.com/apache/httpd-tests/blob/trunk/README.md
+          license: https://api.github.com/repos/apache/httpd-tests/license
+      - id: in-tree-pytest
+        upstream_repo: [https://github.com/apache/httpd]
+        suite_location: [test, test/modules, test/pyhttpd, test/pytest_suite]
+        runner: [pytest, runtests.sh]
+        class: [A]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/apache/httpd
+          suite_location: https://github.com/apache/httpd/tree/trunk/test
+          runner: https://github.com/apache/httpd/blob/trunk/test/README.pytest
+          class: https://github.com/apache/httpd/blob/trunk/test/pyhttpd/config.ini.in   # apxs, apachectl
+          license: https://api.github.com/repos/apache/httpd/license
+  pgbouncer:
+    variants:
+      - id: in-tree-pytest
+        upstream_repo: [https://github.com/pgbouncer/pgbouncer]
+        suite_location: [test]
+        runner: [pytest, "make check"]
+        class: [A]
+        license: [ISC]
+        evidence:
+          upstream_repo: https://github.com/pgbouncer/pgbouncer
+          suite_location: https://github.com/pgbouncer/pgbouncer/tree/master/test
+          runner: https://github.com/pgbouncer/pgbouncer/blob/master/test/README.md
+          class: https://github.com/pgbouncer/pgbouncer/blob/master/test/utils.py   # BOUNCER_EXE
+          license: https://github.com/pgbouncer/pgbouncer/blob/master/COPYRIGHT
+  lighttpd:
+    variants:
+      - id: in-tree-perl
+        upstream_repo:
+          - https://github.com/lighttpd/lighttpd1.4
+          - https://git.lighttpd.net/lighttpd/lighttpd1.4
+        suite_location: [tests]
+        runner: [prove, run-tests.pl, "make check", "Test::Harness", perl]
+        class: [A]
+        license: [BSD-3-Clause]
+        evidence:
+          upstream_repo: https://github.com/lighttpd/lighttpd1.4
+          suite_location: https://github.com/lighttpd/lighttpd1.4/tree/master/tests
+          runner: https://github.com/lighttpd/lighttpd1.4/blob/master/tests/run-tests.pl
+          class: https://github.com/lighttpd/lighttpd1.4/blob/master/tests/LightyTest.pm   # LIGHTTPD_EXE_PATH
+          license: https://api.github.com/repos/lighttpd/lighttpd1.4/license
+  mysql:
+    variants:
+      - id: mtr
+        upstream_repo: [https://github.com/mysql/mysql-server]
+        suite_location: [mysql-test, mysql-test/t, mysql-test/suite]
+        runner: [mtr, mysql-test-run]
+        class: [A]
+        license: [GPL-2.0-only, GPL-2.0, "GPL-2.0-only WITH Universal-FOSS-exception-1.0"]
+        evidence:
+          upstream_repo: https://github.com/mysql/mysql-server
+          suite_location: https://github.com/mysql/mysql-server/tree/trunk/mysql-test
+          runner: https://github.com/mysql/mysql-server/blob/trunk/mysql-test/mysql-test-run.pl
+          class: https://github.com/mysql/mysql-server/blob/trunk/mysql-test/README   # --extern
+          license: https://github.com/mysql/mysql-server/blob/trunk/LICENSE   # GPLv2 plus an exception
+  clickhouse:
+    variants:
+      - id: functional-queries
+        upstream_repo: [https://github.com/ClickHouse/ClickHouse]
+        suite_location: [tests/queries, tests/queries/0_stateless, tests]
+        runner: [clickhouse-test]
+        class: [A]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/ClickHouse/ClickHouse
+          suite_location: https://github.com/ClickHouse/ClickHouse/tree/master/tests/queries
+          runner: https://github.com/ClickHouse/ClickHouse/blob/master/tests/clickhouse-test
+          class: https://github.com/ClickHouse/ClickHouse/blob/master/tests/clickhouse-test
+          license: https://api.github.com/repos/ClickHouse/ClickHouse/license
+      - id: integration
+        upstream_repo: [https://github.com/ClickHouse/ClickHouse]
+        suite_location: [tests/integration]
+        runner: [pytest, runner]
+        class: [A]
+        license: [Apache-2.0]
+        evidence:
+          upstream_repo: https://github.com/ClickHouse/ClickHouse
+          suite_location: https://github.com/ClickHouse/ClickHouse/tree/master/tests/integration
+          runner: https://github.com/ClickHouse/ClickHouse/tree/master/tests/integration
+          class: https://github.com/ClickHouse/ClickHouse/tree/master/tests/integration
+          license: https://api.github.com/repos/ClickHouse/ClickHouse/license

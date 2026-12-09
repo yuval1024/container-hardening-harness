@@ -1,0 +1,20 @@
+# SafeContainers - Nginx Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub nginx image.
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# Build:
+#   docker build --build-arg VERSION=1.28.3 -t localhost/safecontainers/nginx:1.28.3-vanilla -f Dockerfile.vanilla .
+
+ARG VERSION=1.28.3
+FROM nginx:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="nginx"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Nginx ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost/ || exit 1

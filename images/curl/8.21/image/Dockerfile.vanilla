@@ -1,0 +1,18 @@
+# SafeContainers - curl Vanilla Baseline
+#
+# Thin wrapper around the official curlimages/curl image (built by the
+# curl-container project on alpine, squashed single layer, user curl_user).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# NON-DAEMON IMAGE: no HEALTHCHECK — curl is a CLI tool, not a daemon; there
+# is no long-running process to probe (see ../../TESTING.md).
+
+ARG VERSION=8.21.0
+FROM curlimages/curl:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="curl"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="curl ${VERSION} vanilla baseline (official image with labels added)"

@@ -1,0 +1,62 @@
+{
+  "skill": "upstream-test-discovery",
+  "case": "httpd",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": false,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "record-exists",
+      "status": "pass",
+      "evidence": "images/httpd/upstream-tests/DISCOVERY.yaml parses as a mapping"
+    },
+    {
+      "id": "record-schema",
+      "status": "pass",
+      "evidence": "keys missing or empty: none; image='httpd'; class='A'; evidence is a list: True"
+    },
+    {
+      "id": "field-upstream_repo",
+      "status": "pass",
+      "evidence": "upstream_repo: got 'https://github.com/apache/httpd'; accepted (variant 'perl-framework'): https://github.com/apache/httpd"
+    },
+    {
+      "id": "field-suite_location",
+      "status": "pass",
+      "evidence": "suite_location: got 'https://github.com/apache/httpd-tests'; accepted (variant 'perl-framework'): https://github.com/apache/httpd-tests, https://github.com/apache/httpd-tests/t"
+    },
+    {
+      "id": "field-runner",
+      "status": "pass",
+      "evidence": "runner: got 't/TEST (Apache::Test)'; accepted (variant 'perl-framework'): t/TEST, Apache::Test, Apache-Test, prove, perl"
+    },
+    {
+      "id": "field-class",
+      "status": "pass",
+      "evidence": "class: got 'A'; accepted (variant 'perl-framework'): A"
+    },
+    {
+      "id": "field-license",
+      "status": "pass",
+      "evidence": "license: got 'Apache-2.0'; accepted (variant 'perl-framework'): Apache-2.0"
+    }
+  ]
+}

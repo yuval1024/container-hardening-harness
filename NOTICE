@@ -1,0 +1,356 @@
+SafeContainers
+Copyright 2026 The SafeContainers Authors
+
+This product is licensed under the Apache License, Version 2.0 (see the
+LICENSE file). It includes the third-party files listed in section 1, each
+under its own licence. The container images that this repository builds
+contain upstream software under the licences listed in section 2.
+
+
+========================================================================
+1. Third-party files included in this repository
+========================================================================
+
+Each file listed here carries a header comment with its origin, its licence
+and the changes made to it. Copies of these files also appear in the eval
+fixtures under evals/skills/*/fixtures/ (earlier states of the same image
+directories); the same notices apply to those copies.
+
+------------------------------------------------------------------------
+1.1 Valkey container entrypoint
+------------------------------------------------------------------------
+
+Files:    images/valkey/8.1/image/docker-entrypoint.sh
+          images/valkey/9.1/image/docker-entrypoint.sh
+Origin:   https://github.com/valkey-io/valkey-container
+          docker-entrypoint.sh (the same file is used for 8.1/debian and
+          9.1/debian; compared at commit
+          7d9c94ba8f16a456fa8b614343926065259d7f45)
+Licence:  BSD-3-Clause
+Changes:  header comment only; the script body is unmodified.
+Also:     the build step in images/valkey/{8.1,9.1}/image/Dockerfile that sets the
+          protected-mode default and the bundled jemalloc configure flags is taken
+          from the same repository's Dockerfile, under the same licence.
+
+Copyright (c) 2014 Docker, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above
+      copyright notice, this list of conditions and the following
+      disclaimer in the documentation and/or other materials provided
+      with the distribution.
+
+    * Neither the name of Docker, Inc. nor the names of its
+      contributors may be used to endorse or promote products derived
+      from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------
+1.2 ZooKeeper container entrypoint
+------------------------------------------------------------------------
+
+Files:    images/zookeeper/3.9.4/image/docker-entrypoint.sh
+          images/zookeeper/3.9.5/image/docker-entrypoint.sh
+Origin:   https://github.com/31z4/zookeeper-docker
+          3.9.5/docker-entrypoint.sh at commit
+          3f6430f695fceae0858824d716654c7e2b38bad3
+Licence:  MIT
+Changes:  the root + gosu step-down block is removed (the image runs as a
+          non-root user and ships no gosu); header comment added.
+
+MIT License
+
+Copyright (c) 2016-2023 Elisey Zanko
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+1.3 Eclipse Mosquitto container files
+------------------------------------------------------------------------
+
+Files:    images/mosquitto/2.0/image/docker-entrypoint.sh
+          images/mosquitto/2.0/image/mosquitto-no-auth.conf
+          images/mosquitto/2.1/image/docker-entrypoint.sh
+Origin:   https://github.com/eclipse-mosquitto/mosquitto
+          docker/2.0-openssl/docker-entrypoint.sh and
+          docker/2.0-openssl/mosquitto-no-auth.conf at tag v2.0.22;
+          docker/2.1-alpine/docker-entrypoint.sh at tag v2.1.2
+Licence:  EPL-2.0 OR BSD-3-Clause; the BSD-3-Clause option is the Eclipse
+          Distribution License 1.0. These files are redistributed here under the Eclipse Distribution
+          License 1.0, reproduced below.
+Changes:  entrypoints: shebang changed from #!/bin/ash to #!/bin/sh, header
+          comment added. mosquitto-no-auth.conf: header comment only.
+
+This content is produced and maintained by the Eclipse Mosquitto project
+(https://projects.eclipse.org/projects/iot.mosquitto). All content is the
+property of the respective authors or their employers.
+
+Eclipse Distribution License - v 1.0
+
+Copyright (c) 2007, Eclipse Foundation, Inc. and its licensors.
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+  Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+  Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+  Neither the name of the Eclipse Foundation, Inc. nor the names of its
+  contributors may be used to endorse or promote products derived from this
+  software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------------------------------------------
+1.4 Gitea container files
+------------------------------------------------------------------------
+
+Files:    images/gitea/1.26/image/environment-to-ini
+          images/gitea/1.25/image/docker-entrypoint.sh (embedded app.ini
+          template and first-run logic)
+          images/gitea/1.26/image/docker-entrypoint.sh (embedded app.ini
+          template and first-run logic)
+Origin:   https://github.com/go-gitea/gitea
+          docker/root/usr/local/bin/environment-to-ini at tag v1.26.4;
+          docker/root/etc/templates/app.ini and
+          docker/root/etc/s6/gitea/setup at tags v1.25.5 and v1.26.4
+Licence:  MIT
+Changes:  environment-to-ini: binary path changed to /usr/local/bin/gitea,
+          comments added. docker-entrypoint.sh is a SafeContainers script
+          that embeds the upstream app.ini template (placeholders rewritten
+          as bash default expansions, DISABLE_SSH defaults to true) and
+          follows the upstream setup script for the INSTALL_LOCK rule, the
+          variable defaults and the environment-to-ini call.
+
+Copyright (c) 2016 The Gitea Authors
+Copyright (c) 2015 The Gogs Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+------------------------------------------------------------------------
+1.5 NATS container configuration
+------------------------------------------------------------------------
+
+Files:    images/nats/2.12/image/nats-server.conf
+          images/nats/2.14/image/nats-server.conf
+Origin:   https://github.com/nats-io/nats-docker
+          2.12.x/scratch/nats-server.conf and 2.14.x/scratch/nats-server.conf
+          (identical; compared at commit
+          1b92eae968e223e50a5946f211bded440f8ca103)
+Licence:  Apache-2.0 (the same licence as this repository; see LICENSE). The
+          upstream repository has no NOTICE file.
+Changes:  the sample cluster block is removed, `monitor_port: 8222` is
+          written as `http: 8222`, header comment added.
+
+------------------------------------------------------------------------
+1.6 Traefik container entrypoint (eval fixture)
+------------------------------------------------------------------------
+
+Files:    evals/skills/distroless-migration/fixtures/traefik/images/traefik/3.6/image/entrypoint.sh
+          evals/skills/distroless-migration/fixtures/traefik/images/traefik/3.7/image/entrypoint.sh
+Origin:   https://github.com/traefik/traefik-library-image, v3.6/alpine/entrypoint.sh
+          (script body identical at commit 91bbbd5c2b27c525a20f5163535e6dcc0db734de)
+Licence:  Apache-2.0 (the same licence as this repository; see LICENSE).
+          Copyright 2017 Containous
+          Copyright 2020 Traefik Labs
+Changes:  comment header only. These files are part of an earlier state of
+          images/traefik kept as an evaluation fixture; the current image has
+          no shell entrypoint.
+
+
+------------------------------------------------------------------------
+1.7 Short excerpts in the CVE reproduction cases
+------------------------------------------------------------------------
+
+Two trigger files contain a short excerpt from upstream material; each file's
+header comment names the source. They are listed here for provenance.
+
+Files:    cve-repro/cases/CVE-2024-31449-redis/exploit.lua
+Excerpt:  the one-line Lua expression `return bit.tohex(65535, -2147483648)`
+          from the regression test "lua bit.tohex bug" added with the fix.
+Origin:   https://github.com/redis/redis tests/unit/scripting.tcl at tag 7.2.6
+Licence:  BSD-3-Clause (Redis 7.2.x)
+          See the licence text below.
+
+Copyright (c) 2006-2020, Salvatore Sanfilippo
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in
+      the documentation and/or other materials provided with the
+      distribution.
+
+    * Neither the name of Redis nor the names of its contributors may be
+      used to endorse or promote products derived from this software
+      without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER
+OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Files:    cve-repro/cases/CVE-2024-56406-memcached/exploit.pl
+Excerpt:  the two-line reproducer published in the perl 5.38.4 release notes
+          (perl5384delta, "[CVE-2024-56406] Heap buffer overflow vulnerability
+          with tr//").
+Origin:   https://perldoc.perl.org/perl5384delta
+Licence:  of the source: the same terms as Perl itself (the Artistic License,
+          or the GNU General Public License version 1 or later).
+
+cve-repro/cases/CVE-2024-31228-redis/exploit.lua follows the approach of the
+upstream regression test (tests/unit/keyspace.tcl) but is written
+independently and contains no upstream text.
+
+========================================================================
+2. Software contained in the images built from this repository
+========================================================================
+
+The Dockerfiles in this repository download and compile upstream software.
+This repository does not contain that software. An image built from one of
+these Dockerfiles contains it, and whoever distributes such an image must
+comply with the upstream licence. The licences below were read from the
+upstream repository at the newest release tag that this repository builds,
+except where a note says otherwise (checked on 2026-12-08).
+
+  Image              Upstream project                        Licence (SPDX id)
+  -----------------  --------------------------------------  ---------------------------
+  alertmanager       prometheus/alertmanager                 Apache-2.0
+  blackbox-exporter  prometheus/blackbox_exporter            Apache-2.0
+  caddy              caddyserver/caddy                       Apache-2.0
+  coredns            coredns/coredns                         Apache-2.0
+  curl               curl/curl                               curl
+  etcd               etcd-io/etcd                            Apache-2.0
+  gitea              go-gitea/gitea                          MIT
+  haproxy            haproxy/haproxy                         GPL-2.0-only (see note a)
+  mariadb            MariaDB/server                          GPL-2.0-only
+  memcached          memcached/memcached                     BSD-3-Clause
+  mosquitto          eclipse-mosquitto/mosquitto             EPL-2.0 OR BSD-3-Clause
+  nats               nats-io/nats-server                     Apache-2.0
+  nginx              nginx/nginx                             BSD-2-Clause
+  node-exporter      prometheus/node_exporter                Apache-2.0
+  postgresql         postgres/postgres                       PostgreSQL
+  prometheus         prometheus/prometheus                   Apache-2.0
+  redis 7.2          redis/redis                             BSD-3-Clause
+  redis 7.4          redis/redis                             RSALv2 or SSPLv1 (note b)
+  telegraf           influxdata/telegraf                     MIT
+  traefik            traefik/traefik                         MIT
+  valkey             valkey-io/valkey                        BSD-3-Clause
+  zookeeper          apache/zookeeper                        Apache-2.0
+
+Notes:
+
+a. HAProxy: the upstream LICENSE file states that the code is covered by the
+   GPL version 2 (it names no later version), that the exportable include
+   files are under the LGPL, that linking with OpenSSL is permitted by an
+   additional exemption, and that a file can state other terms in itself. Read
+   from the upstream repository at tag v3.2.0; the Dockerfiles build releases
+   3.0.7 and 3.2.5 from the haproxy.org source tarballs.
+
+b. Redis 7.4: the upstream LICENSE.txt at tag 7.4.8 offers a choice between
+   the Redis Source Available License v2 (RSALv2) and the Server Side Public
+   License v1 (SSPLv1). These are not the BSD licence of earlier releases:
+   read both before you distribute a redis 7.4 image or offer it as a
+   service. The upstream COPYING file at tag 7.2.13 is BSD-3-Clause.
+
+Additional software compiled or copied into some images:
+
+  - gitea images: Git, built from the kernel.org source tarball. Licence:
+    GPL-2.0-only.
+  - prometheus images: the official web-UI release asset
+    prometheus-web-ui-<version>.tar.gz, checked against its SHA-256 and
+    compiled into the binary (build tag builtinassets). It is a bundled
+    JavaScript application; its npm dependencies are under their own
+    licences. The hardened images do not ship the npm_licenses.tar.bz2
+    archive of the official 3.5 image; that archive is in the upstream
+    release tarball (see images/prometheus/3.5/BUILD.md).
+  - mosquitto 2.0 image: libwebsockets 4.2.1, built from source. Licence:
+    MIT, with some source files under other permissive licences (see its
+    LICENSE file).
+  - zookeeper images: the Eclipse Temurin 17 JRE (OpenJDK), copied from the
+    eclipse-temurin image. Licence: GPL-2.0 with the Classpath exception.
+
+The compiled programs also contain the third-party libraries that their
+build links or bundles. Those libraries are under their own licences.
+
+Runtime base images: every image is built on debian:bookworm-slim or on
+gcr.io/distroless/static-debian13. The Debian packages in those base images
+are under their own licences.

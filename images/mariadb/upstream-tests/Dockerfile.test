@@ -1,0 +1,43 @@
+# MariaDB Upstream Test Runner (mtr on the shipped install tree)
+#
+# INSTALL_IMAGE = the `install-tree` stage of the hardened Dockerfile at the
+# identical pinned tag (built by run.sh via `docker build --target install-tree`).
+# The tree carries mysql-test/ (excluded from the runtime image) plus the same
+# stripped binaries the runtime image ships — mtr therefore tests the exact
+# shipped bits.
+
+ARG INSTALL_IMAGE=sc-mariadb-install-tree:latest
+FROM ${INSTALL_IMAGE} AS install
+
+FROM debian:bookworm
+
+# perl + procps for mysql-test-run.pl; the lib set mirrors the runtime image's
+# deps so the shipped binaries load identically here.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    hostname \
+    libaio1 \
+    libncurses6 \
+    libpcre2-8-0 \
+    libpcre2-posix3 \
+    libssl3 \
+    libstdc++6 \
+    liburing2 \
+    perl \
+    procps \
+    tzdata \
+    zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 mtr
+
+COPY --from=install /install/opt/mariadb /opt/mariadb
+RUN chown -R mtr:mtr /opt/mariadb
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV TZ=UTC
+USER mtr
+# entrypoint cd's into mysql-test/ (10.11) or mariadb-test/ (11.x rename)
+WORKDIR /opt/mariadb
+ENTRYPOINT ["/entrypoint.sh"]

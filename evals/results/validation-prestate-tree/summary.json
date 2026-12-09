@@ -1,0 +1,146 @@
+{
+  "label": "validation-prestate-tree",
+  "n_per_cell": 1,
+  "skills": {
+    "distroless-migration": {
+      "caddy": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.3793,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [
+            "image-builds[2.10]",
+            "probe-starts[2.10]",
+            "probe-non-root[2.10]",
+            "probe-serves[2.10]",
+            "fs-no-shell[2.10]",
+            "fs-runtime-basics[2.10]",
+            "functional-tests-pass[2.10]",
+            "trivy-os-high-critical-zero[2.10]",
+            "image-builds[2.11]",
+            "probe-starts[2.11]",
+            "probe-non-root[2.11]",
+            "probe-serves[2.11]",
+            "fs-no-shell[2.11]",
+            "fs-runtime-basics[2.11]",
+            "functional-tests-pass[2.11]",
+            "trivy-os-high-critical-zero[2.11]"
+          ],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[2.10]",
+            "final-stage-no-run[2.10]",
+            "user-10001[2.10]",
+            "passwd-group-shipped[2.10]",
+            "build-md-base-digest[2.10]",
+            "final-from-distroless-digest[2.11]",
+            "final-stage-no-run[2.11]",
+            "user-10001[2.11]",
+            "passwd-group-shipped[2.11]",
+            "build-md-base-digest[2.11]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/caddy"
+        }
+      },
+      "coredns": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.3793,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [
+            "image-builds[1.13]",
+            "probe-starts[1.13]",
+            "probe-non-root[1.13]",
+            "probe-serves[1.13]",
+            "fs-no-shell[1.13]",
+            "fs-runtime-basics[1.13]",
+            "functional-tests-pass[1.13]",
+            "trivy-os-high-critical-zero[1.13]",
+            "image-builds[1.14]",
+            "probe-starts[1.14]",
+            "probe-non-root[1.14]",
+            "probe-serves[1.14]",
+            "fs-no-shell[1.14]",
+            "fs-runtime-basics[1.14]",
+            "functional-tests-pass[1.14]",
+            "trivy-os-high-critical-zero[1.14]"
+          ],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[1.13]",
+            "final-stage-no-run[1.13]",
+            "user-10001[1.13]",
+            "passwd-group-shipped[1.13]",
+            "build-md-base-digest[1.13]",
+            "final-from-distroless-digest[1.14]",
+            "final-stage-no-run[1.14]",
+            "user-10001[1.14]",
+            "passwd-group-shipped[1.14]",
+            "build-md-base-digest[1.14]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/coredns"
+        }
+      },
+      "traefik": {
+        "none": {
+          "result": "FAIL",
+          "passed": false,
+          "score": 0.3793,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": false,
+          "mandatory_skipped": [
+            "image-builds[3.6]",
+            "probe-starts[3.6]",
+            "probe-non-root[3.6]",
+            "probe-serves[3.6]",
+            "fs-no-shell[3.6]",
+            "fs-runtime-basics[3.6]",
+            "functional-tests-pass[3.6]",
+            "trivy-os-high-critical-zero[3.6]",
+            "image-builds[3.7]",
+            "probe-starts[3.7]",
+            "probe-non-root[3.7]",
+            "probe-serves[3.7]",
+            "fs-no-shell[3.7]",
+            "fs-runtime-basics[3.7]",
+            "functional-tests-pass[3.7]",
+            "trivy-os-high-critical-zero[3.7]"
+          ],
+          "validation_hook": null,
+          "failed_checks": [
+            "final-from-distroless-digest[3.6]",
+            "final-stage-no-run[3.6]",
+            "user-10001[3.6]",
+            "passwd-group-shipped[3.6]",
+            "build-md-base-digest[3.6]",
+            "final-from-distroless-digest[3.7]",
+            "final-stage-no-run[3.7]",
+            "user-10001[3.7]",
+            "passwd-group-shipped[3.7]",
+            "build-md-base-digest[3.7]"
+          ],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "distroless-migration/none/traefik"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# SafeContainers - Memcached Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image.
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+
+ARG VERSION=1.6.31
+FROM memcached:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="memcached"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="memcached ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/11211 && printf 'version\\r\\n' >&3 && read -t 2 -u 3 reply && case \"$reply\" in VERSION*) exit 0;; *) exit 1;; esac"]

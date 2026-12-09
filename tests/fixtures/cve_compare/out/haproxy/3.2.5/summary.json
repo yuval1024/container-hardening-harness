@@ -1,0 +1,69 @@
+{
+  "image": "haproxy",
+  "branch": "3.2",
+  "version": "3.2.5",
+  "tag": "localhost/safecontainers/haproxy:3.2.5-hardened",
+  "vanilla_tag": "localhost/safecontainers/haproxy:3.2.5-vanilla",
+  "upstream_ref": "haproxy:3.2.5",
+  "scanned_at": "2026-12-08T22:52:00Z",
+  "notes": [],
+  "hardened": {
+    "all": 437,
+    "high_critical": 89,
+    "critical": 1,
+    "high": 88,
+    "os_high_critical": 89,
+    "lang_high_critical": 0,
+    "unique_high_critical_ids": 29,
+    "fixable_high_critical": 5,
+    "os_packages": 105,
+    "go_binaries_analysed": 0,
+    "size_mb": 109.3,
+    "user": "(unset = root)",
+    "runs_as_root": true,
+    "shells": [
+      "usr/bin/bash",
+      "usr/bin/dash",
+      "usr/bin/sh"
+    ],
+    "package_managers": [
+      "usr/bin/apt-get",
+      "usr/bin/dpkg"
+    ],
+    "file_count": 4417
+  },
+  "vanilla": {
+    "all": 576,
+    "high_critical": 128,
+    "critical": 6,
+    "high": 122,
+    "os_high_critical": 128,
+    "lang_high_critical": 0,
+    "unique_high_critical_ids": 44,
+    "fixable_high_critical": 82,
+    "os_packages": 81,
+    "go_binaries_analysed": 0,
+    "size_mb": 105.8,
+    "user": "haproxy",
+    "runs_as_root": false,
+    "shells": [
+      "usr/bin/bash",
+      "usr/bin/dash",
+      "usr/bin/sh"
+    ],
+    "package_managers": [
+      "usr/bin/apt-get",
+      "usr/bin/dpkg"
+    ],
+    "file_count": 3804
+  },
+  "hardened_os": {
+    "Family": "debian",
+    "Name": "12.15"
+  },
+  "vanilla_os": {
+    "Family": "debian",
+    "Name": "13.1"
+  },
+  "status": "ok"
+}

@@ -1,0 +1,21 @@
+# SafeContainers - Apache ZooKeeper Vanilla Baseline
+#
+# Thin wrapper around the official Docker Hub image (docker-library/zookeeper:
+# Apache -bin release tarball on eclipse-temurin:17-jre-jammy, root + gosu).
+# Purpose: CVE comparison baseline and compatibility testing.
+
+ARG VERSION=3.9.4
+FROM zookeeper:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="zookeeper"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="Apache ZooKeeper ${VERSION} vanilla baseline (official image plus a HEALTHCHECK)"
+
+# Same probe as the hardened image: bash /dev/tcp TCP-connect on the client
+# port (the official base is Ubuntu jammy — bash is present). The official
+# image defines no HEALTHCHECK.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/2181"]

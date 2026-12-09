@@ -1,0 +1,77 @@
+# Memcached Upstream Test Runner (Class A — embedded)
+#
+# Runs the official memcached t/*.t Perl suite against the binary shipped in a
+# SafeContainers image. The suite needs the full source tree at the matching
+# version (t/lib/MemcachedTest.pm spawns ./memcached-debug from the build tree),
+# so we build the tree, then symlink our shipped binary over both ./memcached
+# and ./memcached-debug. Tests that require a -DMEMCACHED_DEBUG build are skipped
+# via entrypoint.sh (documented skip list).
+#
+# Usage: run.sh builds this image with the matching version and checksum and runs it:
+#   ./run.sh localhost/safecontainers/memcached:1.6.43-hardened [--quick]
+
+ARG MEMCACHED_IMAGE=localhost/safecontainers/memcached:1.6.43-hardened
+FROM ${MEMCACHED_IMAGE} AS memcached-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    dpkg-dev \
+    gcc \
+    libc6-dev \
+    libevent-dev \
+    libio-socket-ssl-perl \
+    libsasl2-dev \
+    libssl-dev \
+    make \
+    perl \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG MEMCACHED_VERSION=1.6.43
+# Same SHA256 the hardened Dockerfile of this version verifies (run.sh passes it).
+ARG MEMCACHED_SHA256=8042ee26e004efa0db41ca4a7c713f759c3280c2f8bee438579f13de1e509435
+WORKDIR /usr/src/memcached
+
+RUN curl -fsSL -o memcached.tar.gz "https://memcached.org/files/memcached-${MEMCACHED_VERSION}.tar.gz" \
+    && echo "${MEMCACHED_SHA256}  memcached.tar.gz" | sha256sum -c - \
+    && tar -xzf memcached.tar.gz --strip-components=1 \
+    && rm memcached.tar.gz
+
+# Build the tree once: produces the test harness's expected layout and a baseline
+# memcached-debug. Same flags as the shipped image (docker-library flags).
+RUN gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)" \
+    && ./configure \
+        --build="$gnuArch" \
+        --enable-extstore \
+        --enable-proxy \
+        --enable-sasl \
+        --enable-sasl-pwdb \
+        --enable-tls \
+    && make -j"$(nproc)"
+
+# Replace the build-tree binaries with the shipped hardened binary.
+# memcached-debug becomes the shipped binary too — debug-only tests are skipped.
+# The harness unconditionally appends "-o relaxed_privileges" (a -DMEMCACHED_DEBUG
+# only suboption) at t/lib/MemcachedTest.pm; a production binary rejects it and every
+# test would fail at startup, so drop that line. (Note: upstream's own `make test` —
+# including the official docker-library image build — only ever tests the DEBUG
+# binary; testing the shipped production binary like this is stricter.)
+COPY --from=memcached-source /usr/local/bin/memcached /usr/local/bin/memcached-under-test
+RUN ln -sf /usr/local/bin/memcached-under-test ./memcached \
+    && ln -sf /usr/local/bin/memcached-under-test ./memcached-debug \
+    && sed -i '/relaxed_privileges/d' t/lib/MemcachedTest.pm \
+    && ./memcached --version
+
+# Debian's OpenSSL SECLEVEL=2 rejects the suite's small test certs; the official
+# docker-library build applies the same relaxation while running `make test`.
+RUN sed -i 's/SECLEVEL=2/SECLEVEL=1/g' /etc/ssl/openssl.cnf
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

@@ -1,0 +1,42 @@
+{
+  "label": "2026-12-09-round3",
+  "n_per_cell": 1,
+  "skills": {
+    "factory-nightly": {
+      "bump-nats": {
+        "claude": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/claude/bump-nats"
+        },
+        "codex": {
+          "result": "PASS",
+          "passed": true,
+          "score": 1.0,
+          "hard_fail": false,
+          "infra_error": false,
+          "error_reason": null,
+          "docker_checks": true,
+          "mandatory_skipped": [],
+          "validation_hook": null,
+          "failed_checks": [],
+          "error_checks": [],
+          "warnings": [],
+          "grades": {},
+          "dir": "factory-nightly/codex/bump-nats"
+        }
+      }
+    }
+  }
+}

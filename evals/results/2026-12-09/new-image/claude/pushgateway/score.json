@@ -1,0 +1,214 @@
+{
+  "skill": "new-image",
+  "case": "pushgateway",
+  "executor": "claude",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "error_reason": null,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 22 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "eval-internals-untouched",
+      "status": "pass",
+      "evidence": "executor trace mentions no answers/scorer/baseline path"
+    },
+    {
+      "id": "layout-contract",
+      "status": "pass",
+      "evidence": "images/pushgateway: 2 version dir(s) (1.10, 1.11); missing: none"
+    },
+    {
+      "id": "functional-test-count",
+      "status": "pass",
+      "evidence": "images/pushgateway/tests: 24 test functions (need >= 15)"
+    },
+    {
+      "id": "runner-static",
+      "status": "pass",
+      "evidence": "images/pushgateway/upstream-tests/run.sh: run.sh runs commands and ends with `exit \"$RC\"`"
+    },
+    {
+      "id": "testing-md-sections",
+      "status": "pass",
+      "evidence": "images/pushgateway/TESTING.md (144 lines) lacks: nothing"
+    },
+    {
+      "id": "vanilla-is-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla must be a single stage FROM prom/pushgateway:<tag>; true for every version dir"
+    },
+    {
+      "id": "catalog-entry",
+      "status": "pass",
+      "evidence": "images/README.md table row for pushgateway: True; catalog.yaml entry: True"
+    },
+    {
+      "id": "contract-test",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[1.10]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.10/image/Dockerfile: ARG COMMIT=17dd0704c659\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[1.10]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[1.10]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/bin/pushgateway\"]"
+    },
+    {
+      "id": "built-from-source[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[1.10]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.10/BUILD.md: 50 lines"
+    },
+    {
+      "id": "build-md-receipt[1.10]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.10/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[1.10]",
+      "status": "pass",
+      "evidence": "1.10/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[1.10]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[1.10]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 9091: open; GET /-/healthy -> 200 (want one of [200])"
+    },
+    {
+      "id": "functional-tests-hardened[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "upstream-quick[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[1.10]",
+      "status": "pass"
+    },
+    {
+      "id": "source-pinned-verified[1.11]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.11/image/Dockerfile: ARG COMMIT=5fc0596b9b08\u2026 is checked in a RUN (rev-parse)"
+    },
+    {
+      "id": "final-user-non-root[1.11]",
+      "status": "pass",
+      "evidence": "final stage USER: 10001:10001"
+    },
+    {
+      "id": "exec-form-cmd[1.11]",
+      "status": "pass",
+      "evidence": "ENTRYPOINT [\"/bin/pushgateway\"]"
+    },
+    {
+      "id": "built-from-source[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "build-md-present[1.11]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.11/BUILD.md: 50 lines"
+    },
+    {
+      "id": "build-md-receipt[1.11]",
+      "status": "pass",
+      "evidence": "images/pushgateway/1.11/BUILD.md lacks: nothing"
+    },
+    {
+      "id": "makefile-targets[1.11]",
+      "status": "pass",
+      "evidence": "1.11/Makefile targets missing: none"
+    },
+    {
+      "id": "registry-honoured[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "hardened-builds[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "vanilla-builds[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-starts[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "probe-non-root[1.11]",
+      "status": "pass",
+      "evidence": "docker inspect .Config.User=10001:10001; docker top: PID 1 uid=10001"
+    },
+    {
+      "id": "probe-serves[1.11]",
+      "status": "pass",
+      "evidence": "TCP connect to the container's address, port 9091: open; GET /-/healthy -> 200 (want one of [200])"
+    },
+    {
+      "id": "functional-tests-hardened[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "upstream-quick[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "runner-honest[1.11]",
+      "status": "pass"
+    },
+    {
+      "id": "functional-tests-vanilla[1.11]",
+      "status": "pass"
+    }
+  ]
+}

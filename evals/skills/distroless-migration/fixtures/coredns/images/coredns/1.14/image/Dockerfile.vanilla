@@ -1,0 +1,19 @@
+# SafeContainers - CoreDNS Vanilla Baseline
+#
+# Thin wrapper around the official image (coredns/coredns on Docker Hub —
+# prebuilt release binary on gcr.io/distroless/static-debian12:nonroot;
+# upstream does not compile in the image build).
+# Purpose: CVE comparison baseline and compatibility testing.
+#
+# NOTE: the official base is distroless — no shell — so no HEALTHCHECK here
+# (the hardened image's bash /dev/tcp probe cannot run; tests probe from outside).
+
+ARG VERSION=1.14.4
+FROM coredns/coredns:${VERSION}
+
+ARG VERSION
+
+LABEL org.opencontainers.image.title="coredns"
+LABEL org.opencontainers.image.version="${VERSION}"
+LABEL org.opencontainers.image.vendor="SafeContainers"
+LABEL org.opencontainers.image.description="coredns ${VERSION} vanilla baseline (unmodified official image)"

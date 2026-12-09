@@ -1,0 +1,15 @@
+# SafeContainers Caddy — default config.
+# Serves the static default page on :80 from /var/www/html.
+#
+# The admin API is disabled here. To enable it (e.g. for tests or dynamic
+# config), mount your own Caddyfile with a global block such as:
+#   { admin 0.0.0.0:2019 }
+{
+	admin off
+	persist_config off
+}
+
+:80 {
+	root * /var/www/html
+	file_server
+}

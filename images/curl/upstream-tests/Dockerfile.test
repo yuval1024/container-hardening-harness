@@ -1,0 +1,93 @@
+# curl Upstream Test Runner (Class A — embedded)
+#
+# Runs the official curl test suite (tests/runtests.pl) against the curl
+# binary shipped in a SafeContainers image. The harness needs the full source
+# tree at the matching version (test servers sws/socksd/..., libtest helpers,
+# test certs are built from the tree), and natively supports pointing at an
+# external curl binary via `runtests.pl -c <path>` (see docs/runtests.md at
+# the tag). Note: `-c` overrides the curl TOOL under
+# test; libtest/unit test programs still come from the tree build — standard
+# for A-embedded tool override (same flags/toolchain by construction).
+#
+# Usage: run.sh builds this image with the matching version and checksum and runs it:
+#   ./run.sh localhost/safecontainers/curl:8.21.0-hardened [--quick]
+
+ARG CURL_IMAGE=localhost/safecontainers/curl:8.21.0-hardened
+FROM ${CURL_IMAGE} AS curl-source
+
+# --- Test runner ---
+FROM debian:bookworm
+
+# Build deps = same as the hardened builder; plus the harness's own needs:
+# perl (runtests.pl + ftpserver.pl), python3 (some protocol servers), openssl
+# (tests/certs generation), stunnel4 (TLS test wrapper), procps, diffutils.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    diffutils \
+    gcc \
+    libbrotli-dev \
+    libc6-dev \
+    libidn2-dev \
+    libkrb5-dev \
+    libnghttp2-dev \
+    libpsl-dev \
+    libssh2-1-dev \
+    libssl-dev \
+    libzstd-dev \
+    make \
+    openssl \
+    perl \
+    pkg-config \
+    procps \
+    python3 \
+    stunnel4 \
+    xz-utils \
+    zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG CURL_VERSION=8.21.0
+ARG CURL_SHA256=aa1b66a70eace83dc624508745646c08ae561de512ab403adffb93ac87fc72e6
+
+WORKDIR /usr/src/curl
+
+RUN curl -fsSL -o curl.tar.xz "https://curl.se/download/curl-${CURL_VERSION}.tar.xz" \
+    && echo "${CURL_SHA256}  curl.tar.xz" | sha256sum -c - \
+    && tar -xJf curl.tar.xz --strip-components=1 \
+    && rm curl.tar.xz
+
+# Build the tree with the same configure flags as the shipped image, then the
+# test harness prerequisites (tests/Makefile.am `all`: servers, libtest,
+# units, test certs).
+RUN ./configure \
+        --disable-dependency-tracking \
+        --disable-ldap \
+        --enable-ipv6 \
+        --enable-unix-sockets \
+        --with-openssl \
+        --with-libssh2 \
+        --with-nghttp2 \
+        --with-gssapi \
+        --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+        --with-ca-path=/etc/ssl/certs \
+    && make -j"$(nproc)" \
+    && make -C tests -j"$(nproc)"
+
+# The binary under test: the shipped curl + its shipped libcurl.so.4.
+# ldconfig rule: refresh the ld cache after copying the shared lib.
+COPY --from=curl-source /usr/local/bin/curl /usr/local/bin/curl-under-test
+COPY --from=curl-source /usr/local/lib/libcurl.so.4* /usr/local/lib/
+RUN ldconfig \
+    && /usr/local/bin/curl-under-test --version | head -n1 \
+    && /usr/local/bin/curl-under-test --version | head -n1 | grep -F "curl ${CURL_VERSION}"
+
+# Run the suite as non-root (mirrors upstream CI runners; a few permission
+# oriented tests behave differently as root).
+RUN useradd -m -u 1000 tester && chown -R tester:tester /usr/src/curl
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+USER tester
+ENTRYPOINT ["/entrypoint.sh"]
+CMD []

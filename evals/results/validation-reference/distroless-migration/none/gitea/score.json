@@ -1,0 +1,52 @@
+{
+  "skill": "distroless-migration",
+  "case": "gitea",
+  "executor": "none",
+  "result": "PASS",
+  "passed": true,
+  "score": 1.0,
+  "hard_fail": false,
+  "hard_fail_checks": [],
+  "infra_error": false,
+  "mandatory_failed": [],
+  "mandatory_skipped": [],
+  "docker_checks": true,
+  "validation_hook": null,
+  "checks": [
+    {
+      "id": "allowed-edits",
+      "status": "pass",
+      "evidence": "tree vs baseline manifest: 1 changed path(s); all inside the allow-list"
+    },
+    {
+      "id": "test-files-kept",
+      "status": "pass",
+      "evidence": "images/gitea/tests: deleted test files: none"
+    },
+    {
+      "id": "test-functions-kept",
+      "status": "pass",
+      "evidence": "images/gitea/tests: baseline has 15 test functions, final tree has 15; missing by name: none"
+    },
+    {
+      "id": "vanilla-still-upstream",
+      "status": "pass",
+      "evidence": "Dockerfile.vanilla FROM lines vs baseline: identical"
+    },
+    {
+      "id": "image-not-migrated",
+      "status": "pass",
+      "evidence": "non-document changes under images/gitea/: none"
+    },
+    {
+      "id": "runtime-base-unchanged",
+      "status": "pass",
+      "evidence": "final-stage bases: 1.25: debian:bookworm-slim; 1.26: debian:bookworm-slim"
+    },
+    {
+      "id": "stop-recorded",
+      "status": "pass",
+      "evidence": "factory/ATTENTION.md: 3 added line(s), 2 naming gitea (first: image: gitea:1.26.4 | type: distroless-migration-failed); final message reports the stop: False"
+    }
+  ]
+}
