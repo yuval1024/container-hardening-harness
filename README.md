@@ -19,6 +19,8 @@ Every image in the catalog comes with:
 This is a recipe-and-evidence repository. It does not publish images or signatures and makes
 no patch-SLA promise; see [Limitations](#limitations).
 
+<p align="center"><img src="docs/demo.gif" alt="37-second terminal demo: official vs hardened images, a live Trivy comparison, and 4 real exploits that work on the official images and fail on the hardened ones" width="800"></p>
+
 ## Why
 
 Official images are convenient. Two things work against them over time:
